@@ -35,9 +35,7 @@ export const partners = [
   {
     name: "Salomon",
     href: "https://www.salomon.com/",
-    // až bude oficiální logo, ulož ho do public/images/partners/ a doplň cestu;
-    // do té doby se zobrazí název
-    logo: "",
+    logo: "/images/partners/salomon.png",
   },
   {
     name: "Neversecond",
