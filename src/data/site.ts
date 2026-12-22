@@ -53,6 +53,12 @@ export const partners = [
     width: 76,
   },
   {
+    name: "Carne Labs",
+    href: "https://www.carnelabs.eu/",
+    logo: "/images/partners/carnelabs.png",
+    width: 68,
+  },
+  {
     name: "FyzioFit",
     href: "https://fyziofit.eu/",
     logo: "/images/partners/fyziofit.png",
