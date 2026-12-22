@@ -1,23 +1,22 @@
 ---
-// Silueta Berlína na obzoru a dráha, která k ní vede. Společná pro úvod i patičku ostatních stránek.
+// Silueta Berlína na obzoru a dráha, která k ní vede.
 import BerlinShapes from "./BerlinShapes.astro";
 
 interface Props {
   class?: string;
-  /** polovina šířky dráhy u spodního okraje */
-  half: number;
 }
-const { class: cls, half } = Astro.props;
+const { class: cls } = Astro.props;
 
 const horizon = 118;
-const bottom = 208;
+const bottom = 170;
+const half = 1000; // polovina šířky dráhy u spodního okraje
 const top = 80; // polovina šířky dráhy na obzoru
 const lines = [-0.6, -0.2, 0.2, 0.6];
 ---
 
 <svg
   class={cls}
-  viewBox="-560 0 2560 208"
+  viewBox="-560 0 2560 170"
   preserveAspectRatio="xMidYMax slice"
   fill="none"
   aria-hidden="true"
@@ -29,7 +28,12 @@ const lines = [-0.6, -0.2, 0.2, 0.6];
   </g>
   <path d={`M-560 ${horizon}H2000V${bottom}H-560z`} fill="#dfe9fe"></path>
   <path d={`M${720 - top} ${horizon}h${2 * top}L${720 + half} ${bottom}H${720 - half}z`} fill="#a9c3fb"></path>
+  <!-- čáry dolů plynule mizí, aby nekončily useknuté nad odkazy -->
+  <linearGradient id="draha" gradientUnits="userSpaceOnUse" x1="0" y1={horizon} x2="0" y2={bottom}>
+    <stop offset="0.35" stop-color="#fff"></stop>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+  </linearGradient>
   {lines.map((k) => (
-    <path d={`M${720 + k * top - 0.7} ${horizon}h1.400L${720 + k * half + 2.5} ${bottom}h-5z`} fill="#fff" />
+    <path d={`M${720 + k * top - 0.7} ${horizon}h1.400L${720 + k * half + 2.5} ${bottom}h-5z`} fill="url(#draha)" />
   ))}
 </svg>
