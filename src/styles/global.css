@@ -25,11 +25,14 @@ html {
   scroll-behavior: smooth;
 }
 
-/* iPhone a iPad: pod spodní lištou Safari prosvítá pozadí stránky, u patičky proto převezme její barvu
-   (třídu přidává skript v Footer.astro, nahoře tak zůstává bílá) */
+/* iPhone: plochu pod spodní lištou vybarvuje Safari podle pozadí body (až potom html), u patičky proto
+   převezmou její barvu. Třídu přidává skript v Footer.astro, nahoře tak zůstává bílá. */
 @supports (-webkit-touch-callout: none) {
-  html.at-footer {
-    background: #a9c3fb;
+  @media (orientation: portrait) {
+    html.at-footer,
+    html.at-footer body {
+      background-color: #a9c3fb;
+    }
   }
 }
 
@@ -37,6 +40,8 @@ body {
   font-family: var(--font-sans);
   color: var(--color-body);
   background: #ffffff;
+  /* stránka sahá až k okrajům displeje (viewport-fit=cover), na šířku ale nesmí pod výřez */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   -webkit-font-smoothing: antialiased;
 }
 
