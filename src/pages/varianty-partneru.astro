@@ -1,0 +1,119 @@
+---
+// Dočasná srovnávací stránka pro výběr podoby partnerů. Po výběru smazat.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { partners } from "../data/site";
+---
+
+<BaseLayout title="Varianty partnerů">
+  <div class="mx-auto max-w-6xl px-5 pt-12">
+    <h1 class="text-4xl font-extrabold sm:text-6xl">Varianty partnerů</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Dočasná stránka na porovnání. Varianta A je současná podoba a je i dole nad patičkou.
+    </p>
+  </div>
+
+  <!-- A -->
+  <section class="mx-auto max-w-6xl px-5 pt-16">
+    <h2 class="text-2xl text-accent">A: karty (současná podoba)</h2>
+    <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+      {partners.map((p) => (
+        <li class="flex h-28 items-center justify-center rounded-3xl border border-line sm:h-40">
+          <img src={p.logo} alt={p.name} style={`width: ${p.width}%`} class="max-w-60" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- B -->
+  <section class="mx-auto max-w-6xl px-5 pt-20">
+    <h2 class="text-2xl text-accent">B: volná řada bez rámečků</h2>
+    <ul class="mt-4 grid grid-cols-2 items-center gap-x-10 gap-y-12 py-10 md:grid-cols-4 md:gap-x-14">
+      {partners.map((p) => (
+        <li class="flex justify-center">
+          <a href={p.href} target="_blank" rel="noopener noreferrer" class="flex w-full justify-center transition hover:opacity-60">
+            <img src={p.logo} alt={p.name} style={`width: ${p.width * 1.25}%`} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- C -->
+  <section class="pt-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-2xl text-accent">C: jednobarevná, po najetí myší se vybarví</h2>
+    </div>
+    <div class="mt-6 bg-accent-soft">
+      <ul class="mx-auto grid max-w-6xl grid-cols-2 items-center gap-x-10 gap-y-12 px-5 py-14 md:grid-cols-4 md:gap-x-14">
+        {partners.map((p) => (
+          <li class="flex justify-center">
+            <a href={p.href} target="_blank" rel="noopener noreferrer" class="mono relative block" style={`width: ${p.width * 1.2}%`}>
+              <img src={p.logo} alt={p.name} class="w-full" />
+              <span aria-hidden="true" style={`mask-image: url(${p.logo}); -webkit-mask-image: url(${p.logo})`}></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="pt-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-2xl text-accent">D: cílová brána nad běžeckou dráhou</h2>
+    </div>
+    <div class="relative mt-6 overflow-hidden bg-accent-soft pt-12">
+      <div class="relative z-10 mx-auto max-w-5xl px-5">
+        <div class="rounded-t-2xl bg-[#ff7a59] py-2 text-center font-heading text-lg font-extrabold text-ink">
+          Do cíle mi pomáhají
+        </div>
+        <ul class="grid grid-cols-2 items-center gap-y-8 border-x-8 border-b-8 border-accent bg-white px-2 py-8 md:grid-cols-4 md:px-4 md:py-10">
+          {partners.map((p) => (
+            <li>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" class="flex justify-center transition hover:opacity-60">
+                <img src={p.logo} alt={p.name} style={`width: ${p.width * 1.12}%`} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="flex justify-between" aria-hidden="true">
+          <span class="h-32 w-5 bg-accent sm:h-44 sm:w-7"></span>
+          <span class="h-32 w-5 bg-accent sm:h-44 sm:w-7"></span>
+        </div>
+      </div>
+      <svg class="absolute inset-x-0 bottom-0 h-24 w-full overflow-visible sm:h-28" viewBox="0 0 1440 112" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+        <path d="M0 24C360 6 1080 6 1440 24V112H0z" fill="#1d4ed8"></path>
+        {[8, 26, 48, 74].map((y, i) => (
+          <path transform={`translate(0 ${y})`} d="M0 24C360 6 1080 6 1440 24" stroke="#fff" stroke-width={2 + i * 0.5} />
+        ))}
+        <g transform="translate(720 14) scale(1.900)" stroke="#172554" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5" cy="-14" r="4.200" fill="#172554" stroke="none"></circle>
+          <path d="M2-7L-3 3l7 5-2 9M-3 3l-4 7-7 1M2-7l-8 2-3 6M2-7l5 6 6-1"></path>
+        </g>
+      </svg>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mono img {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .mono span {
+    position: absolute;
+    inset: 0;
+    background: #1e3a8a;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    transition: opacity 0.25s;
+  }
+  .mono:hover img,
+  .mono:focus-visible img {
+    opacity: 1;
+  }
+  .mono:hover span,
+  .mono:focus-visible span {
+    opacity: 0;
+  }
+</style>
