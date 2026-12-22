@@ -1,6 +1,7 @@
 ---
 // Dočasná srovnávací stránka pro výběr podoby partnerů. Po výběru smazat.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PartnersGate from "../components/PartnersGate.astro";
 import { partners } from "../data/site";
 ---
 
@@ -58,41 +59,10 @@ import { partners } from "../data/site";
   </section>
 
   <!-- D -->
-  <section class="pt-20">
-    <div class="mx-auto max-w-6xl px-5">
-      <h2 class="text-2xl text-accent">D: cílová brána nad běžeckou dráhou</h2>
-    </div>
-    <div class="relative mt-6 overflow-hidden bg-accent-soft pt-12">
-      <div class="relative z-10 mx-auto max-w-5xl px-5">
-        <div class="rounded-t-2xl bg-[#ff7a59] py-2 text-center font-heading text-lg font-extrabold text-ink">
-          Do cíle mi pomáhají
-        </div>
-        <ul class="grid grid-cols-2 items-center gap-y-8 border-x-8 border-b-8 border-accent bg-white px-2 py-8 md:grid-cols-4 md:px-4 md:py-10">
-          {partners.map((p) => (
-            <li>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" class="flex justify-center transition hover:opacity-60">
-                <img src={p.logo} alt={p.name} style={`width: ${p.width * 1.12}%`} />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="flex justify-between" aria-hidden="true">
-          <span class="h-32 w-5 bg-accent sm:h-44 sm:w-7"></span>
-          <span class="h-32 w-5 bg-accent sm:h-44 sm:w-7"></span>
-        </div>
-      </div>
-      <svg class="absolute inset-x-0 bottom-0 h-24 w-full overflow-visible sm:h-28" viewBox="0 0 1440 112" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
-        <path d="M0 24C360 6 1080 6 1440 24V112H0z" fill="#1d4ed8"></path>
-        {[8, 26, 48, 74].map((y, i) => (
-          <path transform={`translate(0 ${y})`} d="M0 24C360 6 1080 6 1440 24" stroke="#fff" stroke-width={2 + i * 0.5} />
-        ))}
-        <g transform="translate(720 14) scale(1.900)" stroke="#172554" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="5" cy="-14" r="4.200" fill="#172554" stroke="none"></circle>
-          <path d="M2-7L-3 3l7 5-2 9M-3 3l-4 7-7 1M2-7l-8 2-3 6M2-7l5 6 6-1"></path>
-        </g>
-      </svg>
-    </div>
-  </section>
+  <div class="mx-auto max-w-6xl px-5 pt-20">
+    <h2 class="text-2xl text-accent">D: cílová brána, nová podoba</h2>
+  </div>
+  <div class="-mt-14 sm:-mt-20"><PartnersGate /></div>
 </BaseLayout>
 
 <style>
