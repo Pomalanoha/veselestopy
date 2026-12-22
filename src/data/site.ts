@@ -31,28 +31,32 @@ export const socials = [
   { label: "Threads", href: "https://www.threads.net/@smutnakjan" },
 ];
 
+// width: šířka loga v % karty, nastavená tak, aby loga působila stejně velká
+// (široká nízká loga potřebují víc místa než vysoká); soubory bez prázdných okrajů
 export const partners = [
   {
     name: "Salomon",
     href: "https://www.salomon.com/",
     logo: "/images/partners/salomon.png",
+    width: 70,
   },
   {
     name: "Neversecond",
     href: "https://neversecond.com/",
-    // doplň soubor public/images/partners/neversecond.png
     logo: "/images/partners/neversecond.png",
+    width: 76,
   },
   {
     name: "FyzioFit",
     href: "https://fyziofit.eu/",
     logo: "/images/partners/fyziofit.png",
+    width: 56,
   },
   {
     name: "Vámoš 66",
     href: "https://www.vamos66.cz/",
-    // doplň soubor public/images/partners/vamos66.png
     logo: "/images/partners/vamos66.png",
+    width: 64,
   },
 ];
 
