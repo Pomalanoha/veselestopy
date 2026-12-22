@@ -11,13 +11,33 @@ const steps = [
   ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
 ];
 // Zásady, podle kterých je Čip nastavený. Bez přesných prahů a zdravotních údajů.
-const rules = [
-  ["Přednost dávám laboratoři", "Zóny nastavuju hlavně podle laktátové křivky. Testovací běh je až druhý v pořadí, protože ne každý se povede."],
-  ["Zóny měním já", "Po běžném tréninku se nic nepřepočítá. Nové zóny začnou platit, až je sám potvrdím."],
-  ["Těžké dny mají rozestup", "Dvě kvality nejdou hned po sobě a žádná nesousedí s dlouhým během."],
-  ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat."],
-  ["Počasí trénink nezruší", "Když napíšu, že nemůžu ven, Čip navrhne náhradu: pás, kolo nebo posilování."],
-  ["K běhu patří i síla", "Plán počítá i s krátkým posilováním a cviky pro běžce, hlavně na lýtka, kyčle a střed těla."],
+const ruleGroups = [
+  {
+    title: "Tempa a zóny",
+    items: [
+      ["Přednost dávám laboratoři", "Zóny nastavuju hlavně podle laktátové křivky. Testovací běh je až druhý v pořadí, protože ne každý se povede."],
+      ["Zóny měním já", "Po běžném tréninku se nic nepřepočítá. Nové zóny začnou platit, až je sám potvrdím."],
+      ["Tempo odpovídá formě", "Tréninky jsou zadané tempem, které mám ověřené, ne tím, které bych si přál. Tep slouží jako pojistka, abych lehké běhy opravdu běžel lehce."],
+    ],
+  },
+  {
+    title: "Skladba plánu",
+    items: [
+      ["Od základu k závodu", "Plán začíná vytrvalostí, pak přibývá objem a potom závodní tempo. V posledních týdnech kilometry ubývají, abych stál na startu odpočatý."],
+      ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat."],
+      ["Těžké dny mají rozestup", "Dvě kvality nejdou hned po sobě a žádná nesousedí s dlouhým během."],
+      ["K běhu patří i síla", "Plán počítá i s krátkým posilováním a cviky pro běžce, hlavně na lýtka, kyčle a střed těla."],
+    ],
+  },
+  {
+    title: "Když den nejde podle plánu",
+    items: [
+      ["Ráno se podívá, jak na tom jsem", "Spojí data z hodinek s tím, jak se cítím a jaké mám nohy. Rozhoduje to horší z nich, takže dobrý spánek nepřebije unavené nohy."],
+      ["Radši ubrat než přepálit", "Po náročných dnech navrhne méně opakování, lehký běh nebo volno. Kvalitu umí i přesunout na jiný den."],
+      ["Počasí trénink nezruší", "Když napíšu, že nemůžu ven, Čip navrhne náhradu: pás, kolo nebo posilování."],
+      ["Po pauze se vracím postupně", "Čím delší výpadek, tím pomalejší návrat. Do plných kilometrů neskáču hned první týden."],
+    ],
+  },
 ];
 const does = [
   ["Příprava tréninků", "Skládá plán podle cíle a mých vlastních tempových zón."],
@@ -27,7 +47,7 @@ const does = [
 const doesNot = [
   ["Poslední slovo", "Změny plánu i zápisy v deníku schvaluju já."],
   ["Zdraví", "To řeším s lékařem. Na web zdravotní údaje nedávám."],
-  ["Články", "Píšu je sám. Rozbor od AI je v deníku vždy označený."],
+  ["Zážitky a názory", "Závody, zkušenosti a názory v článcích jsou moje. AI mi jen pomáhá s psaním."],
 ];
 ---
 
@@ -83,20 +103,32 @@ const doesNot = [
 
     <section class="pt-14">
       <h2 class="text-2xl sm:text-3xl">Podle čeho se Čip rozhoduje</h2>
-      <p class="mt-4 max-w-2xl text-lg">
-        Nedostávám náhodně vygenerovaný plán. Čip se drží pravidel, která jsem mu nastavil podle
-        vlastních zkušeností, a vybírá jen z úprav, které jsem mu dovolil.
-      </p>
-      <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
-        {
-          rules.map(([t, b]) => (
-            <li class="border-t border-line py-5">
-              <h3 class="text-lg">{t}</h3>
-              <p class="mt-1 text-muted">{b}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="mt-4 max-w-2xl space-y-4 text-lg">
+        <p>
+          Nedostávám náhodně vygenerovaný plán ani univerzální tabulku z internetu. Čip se drží
+          pravidel, která jsem mu nastavil podle vlastních zkušeností.
+        </p>
+        <p>
+          Tempa, zátěž i připravenost počítají pevné vzorce. Umělá inteligence výsledek vysvětlí
+          a vybírá jen z úprav, které jsem jí dovolil. Každý návrh pak projde kontrolou, jestli
+          pravidla neporušuje, a nakonec ho schvaluju já.
+        </p>
+      </div>
+      {
+        ruleGroups.map(({ title, items }) => (
+          <div class="mt-10">
+            <h3 class="text-xl">{title}</h3>
+            <ul class="mt-4 grid gap-x-12 md:grid-cols-2">
+              {items.map(([t, b]) => (
+                <li class="border-t border-line py-5">
+                  <h4 class="text-lg">{t}</h4>
+                  <p class="mt-1 text-muted">{b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
       <div class="mt-4 rounded-2xl bg-accent-soft p-6">
         <h3 class="text-lg">Jak to vypadá v praxi</h3>
         <p class="mt-2 max-w-3xl">
