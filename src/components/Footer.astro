@@ -1,69 +1,12 @@
 ---
-import { site } from "../data/site";
-import Logo from "./Logo.astro";
-import BerlinSkyline from "./BerlinSkyline.astro";
-import SocialLinks from "./SocialLinks.astro";
-const year = new Date().getFullYear();
+// Patička všech stránek kromě úvodu (tam je HomeFinish s bránou).
+import BerlinTrack from "./BerlinTrack.astro";
+import FooterLinks from "./FooterLinks.astro";
 ---
 
-<footer>
-  <BerlinSkyline />
-  <div class="bg-accent text-white">
-  <div class="mx-auto max-w-6xl px-5 py-14">
-    <div class="flex flex-col gap-12 md:flex-row md:justify-between">
-      <!-- vlevo: logo + citát -->
-      <div class="max-w-xl">
-        <Logo class="text-white" />
-        <p class="mt-6 font-heading text-2xl leading-snug font-extrabold text-balance sm:text-3xl">
-          {site.quote}
-        </p>
-      </div>
-
-      <!-- vpravo: sloupce odkazů -->
-      <div class="flex gap-16 text-sm">
-        <div>
-          <h3 class="mb-4 text-xs font-bold tracking-wider text-blue-100 uppercase">
-            Stránky
-          </h3>
-          <ul class="space-y-3">
-            <li><a class="text-white hover:text-blue-200" href="/o-mne">O mně</a></li>
-            <li>
-              <a class="text-white hover:text-blue-200" href="/denik">Deník</a>
-            </li>
-            <li>
-              <a class="text-white hover:text-blue-200" href="/clanky">Články</a>
-            </li>
-            <li>
-              <a class="text-white hover:text-blue-200" href="/ai-trener">AI trenér</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="mb-4 text-xs font-bold tracking-wider text-blue-100 uppercase">
-            Odkazy
-          </h3>
-          <ul class="space-y-3">
-            <li>
-              <a class="text-white hover:text-blue-200" href="/kontakt">Kontakt</a>
-            </li>
-            <li>
-              <a class="text-white hover:text-blue-200" href="/soukromi"
-                >Ochrana osobních údajů</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="mt-12 flex flex-col gap-4 border-t border-white/25 pt-6 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p class="text-xs text-blue-100">
-        © {year} {site.title} — Vytvořeno s ♥ a během
-      </p>
-      <SocialLinks class="text-white" />
-    </div>
-  </div>
+<footer class="overflow-hidden bg-accent-soft">
+  <BerlinTrack class="block h-40 w-full sm:h-52" half={1000} />
+  <div class="bg-[#a9c3fb]">
+    <FooterLinks />
   </div>
 </footer>

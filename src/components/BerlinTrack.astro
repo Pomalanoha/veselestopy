@@ -1,0 +1,35 @@
+---
+// Silueta Berlína na obzoru a dráha, která k ní vede. Společná pro úvod i patičku ostatních stránek.
+import BerlinShapes from "./BerlinShapes.astro";
+
+interface Props {
+  class?: string;
+  /** polovina šířky dráhy u spodního okraje */
+  half: number;
+}
+const { class: cls, half } = Astro.props;
+
+const horizon = 118;
+const bottom = 208;
+const top = 80; // polovina šířky dráhy na obzoru
+const lines = [-0.6, -0.2, 0.2, 0.6];
+---
+
+<svg
+  class={cls}
+  viewBox="-560 0 2560 208"
+  preserveAspectRatio="xMidYMax slice"
+  fill="none"
+  aria-hidden="true"
+>
+  <!-- město se opakuje do stran, uprostřed jsou památky, dráha míří k Braniborské bráně -->
+  <g transform={`translate(0 ${horizon - 272})`}>
+    <path d="M-560 272V244h70V228h54v14h60V222h48v20h66V232h58v12h60V224h50v18h54V240h90V226h60v18h44V220h52v22h111V272zM1267 272V238h56V224h50v18h46V230h58v14h50V226h60v16h54V220h50v22h66V232h58v12h60V226h50v16h75V272z" fill="#d3e0fd"></path>
+    <g transform="translate(317 166.400) scale(0.660)" fill="#9dbbfa"><BerlinShapes /></g>
+  </g>
+  <path d={`M-560 ${horizon}H2000V${bottom}H-560z`} fill="#dfe9fe"></path>
+  <path d={`M${720 - top} ${horizon}h${2 * top}L${720 + half} ${bottom}H${720 - half}z`} fill="#a9c3fb"></path>
+  {lines.map((k) => (
+    <path d={`M${720 + k * top - 0.7} ${horizon}h1.400L${720 + k * half + 2.5} ${bottom}h-5z`} fill="#fff" />
+  ))}
+</svg>

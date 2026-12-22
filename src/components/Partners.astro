@@ -1,9 +1,10 @@
 ---
-// Klidná řada log na všech stránkách kromě úvodu (tam je HomeFinish).
+// Klidná řada log na všech stránkách kromě úvodu (tam je HomeFinish). Pozadí plynule navazuje na oblohu v patičce.
 import { partners } from "../data/site";
 ---
 
-<section class="mx-auto mt-20 max-w-6xl px-5 pb-14 sm:mt-28 sm:pb-20" aria-labelledby="partneri">
+<section class="mt-20 bg-accent-soft pt-12 pb-6 sm:mt-28 sm:pt-16 sm:pb-8" aria-labelledby="partneri">
+  <div class="mx-auto max-w-6xl px-5">
   <h2 id="partneri" class="text-2xl sm:text-3xl">Partneři</h2>
   <ul class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-12 md:grid-cols-4 md:gap-x-14">
     {
@@ -21,4 +22,5 @@ import { partners } from "../data/site";
       ))
     }
   </ul>
+  </div>
 </section>
