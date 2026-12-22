@@ -6,13 +6,21 @@ export const site = {
     "Sdílím svoji cestu k maratonu pod 3 hodiny. Najdete tu běžecké tipy, recenze vybavení a inspiraci pro radost z pohybu.",
   quote:
     "Běh není jen o rychlosti nebo vzdálenosti; je to cesta k vnitřní svobodě a poznání sebe sama.",
+  // nejbližší pokus o cíl, zdroj: článek o Budapešťském maratonu
+  gap: {
+    value: "89 sekund",
+    text: "mi chybělo v Budapešti. Doběhl jsem za 3:01:29 a hranici tří hodin honím dál.",
+    href: "/clanky/budapestsky-maraton-pribeh-osobaku-a-datove-preciznosti",
+  },
+  nextRace: "Příští zastávka: půlmaraton v Berlíně, duben 2027",
   portrait: "/images/clanky/OaSKJuvYwZZjLvF5ngM3drefqk.png",
 };
 
 export const nav = [
   { label: "Úvod", href: "/" },
-  { label: "Kalendář", href: "/kalendar" },
-  { label: "Kategorie", href: "/kategorie" },
+  { label: "Deník", href: "/denik" },
+  { label: "Články", href: "/clanky" },
+  { label: "AI trenér", href: "/ai-trener" },
   { label: "O mně", href: "/o-mne" },
 ];
 
@@ -23,28 +31,32 @@ export const socials = [
   { label: "Threads", href: "https://www.threads.net/@smutnakjan" },
 ];
 
+// width: šířka loga v % karty, nastavená tak, aby loga působila stejně velká
+// (široká nízká loga potřebují víc místa než vysoká); soubory bez prázdných okrajů
 export const partners = [
   {
-    name: "Mizuno",
-    href: "https://emea.mizuno.com/eu/cs-cz/home/",
-    logo: "/images/partners/mizuno.png",
+    name: "Salomon",
+    href: "https://www.salomon.com/",
+    logo: "/images/partners/salomon.png",
+    width: 70,
   },
   {
     name: "Neversecond",
-    href: "https://neversecond.com/",
-    // doplň soubor public/images/partners/neversecond.png
+    href: "https://eu.never2.com/?country=CZ",
     logo: "/images/partners/neversecond.png",
+    width: 76,
   },
   {
     name: "FyzioFit",
     href: "https://fyziofit.eu/",
     logo: "/images/partners/fyziofit.png",
+    width: 56,
   },
   {
     name: "Vámoš 66",
     href: "https://www.vamos66.cz/",
-    // doplň soubor public/images/partners/vamos66.png
     logo: "/images/partners/vamos66.png",
+    width: 64,
   },
 ];
 

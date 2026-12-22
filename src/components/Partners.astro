@@ -1,25 +1,26 @@
 ---
+// Klidná řada log na všech stránkách. Pozadí plynule navazuje na oblohu v patičce.
 import { partners } from "../data/site";
 ---
 
-<section class="mt-20 border-t border-line py-12">
-  <div class="mx-auto max-w-3xl px-5">
-    <h2 class="mb-6 text-center text-xs font-bold tracking-widest text-muted uppercase">
-      Partneři
-    </h2>
-    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-      {
-        partners.map((p) => (
+<section class="mt-20 bg-accent-soft pt-12 pb-6 sm:mt-28 sm:pt-16 sm:pb-8" aria-labelledby="partneri">
+  <div class="mx-auto max-w-6xl px-5">
+  <h2 id="partneri" class="text-2xl sm:text-3xl">Partneři</h2>
+  <ul class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-12 md:grid-cols-4 md:gap-x-14">
+    {
+      partners.map((p) => (
+        <li>
           <a
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-heading text-lg font-extrabold text-muted transition hover:text-ink"
+            class="flex justify-center transition hover:scale-105 motion-reduce:hover:scale-100"
           >
-            {p.name}
+            <img src={p.logo} alt={p.name} loading="lazy" style={`width: ${p.width * 1.25}%`} />
           </a>
-        ))
-      }
-    </div>
+        </li>
+      ))
+    }
+  </ul>
   </div>
 </section>

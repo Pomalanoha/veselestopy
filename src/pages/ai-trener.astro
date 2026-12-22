@@ -1,0 +1,290 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TrackLines from "../components/TrackLines.astro";
+import WeekBars from "../components/WeekBars.astro";
+import { getWeeks } from "../utils/denik";
+
+// ukázka grafu potřebuje týden, kdy se běhalo
+const latest = (await getWeeks()).find((w) => w.data.km > 0);
+const steps = [
+  ["Vyběhnu", "Hodinky uloží tempo, tep a jednotlivé úseky."],
+  ["Přijde rozbor", "Aplikace běh porovná s plánem i s tím, co je pro mě běžné."],
+  ["Přidám svůj pocit", "Čísla neřeknou, jestli mě to bavilo."],
+  ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
+];
+// Tři části aplikace, popis podle návodu k trenérovi
+const team = [
+  ["TempoMat", "Drží celý plán v kalendáři a tempa počítá podle mých zón. Do hodinek jde po mém potvrzení vždy jen nejbližší dva týdny, aby se dala tempa průběžně upravit. Je to čistý výpočet, žádná AI."],
+  ["Dr. Laktát", "Rozebírá odběhnuté tréninky. Sleduje, jak se mi během běhu mění tep a jak rychle se v pauzách zotavím. Taky jen počítá."],
+  ["Čip", "Odpovídá na otázky, vysvětluje, co čísla znamenají, a navrhuje úpravy plánu. Z celé trojice je jediný, kdo používá AI."],
+];
+// Zásady, podle kterých je Čip nastavený. Bez přesných prahů a zdravotních údajů.
+const ruleGroups = [
+  {
+    title: "Tempa a zóny",
+    items: [
+      ["Přednost dávám laboratoři", "Zóny nastavuju hlavně podle laktátové křivky. Testovací běh je až druhý v pořadí, protože ne každý se povede."],
+      ["Zóny měním já", "Po běžném tréninku se nic nepřepočítá. Nové zóny začnou platit, až je sám potvrdím."],
+      ["Tempo odpovídá formě", "Tréninky jsou zadané tempem, které mám ověřené, ne tím, které bych si přál. Tep slouží jako pojistka, abych lehké běhy opravdu běžel lehce."],
+    ],
+  },
+  {
+    title: "Skladba plánu",
+    items: [
+      ["Od základu k závodu", "Plán začíná vytrvalostí, pak přibývá objem a potom závodní tempo. V posledních týdnech kilometry ubývají, abych stál na startu odpočatý."],
+      ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat."],
+      ["Těžké dny mají rozestup", "Dvě kvality nejdou hned po sobě a žádná nesousedí s dlouhým během."],
+      ["K běhu patří i síla", "Plán počítá i s krátkým posilováním a cviky pro běžce, hlavně na lýtka, kyčle a střed těla."],
+    ],
+  },
+  {
+    title: "Když den nejde podle plánu",
+    items: [
+      ["Ráno se podívá, jak na tom jsem", "Spojí data z hodinek s tím, jak se cítím a jaké mám nohy. Rozhoduje to horší z nich, takže dobrý spánek nepřebije unavené nohy."],
+      ["Radši ubrat než přepálit", "Po náročných dnech navrhne méně opakování, lehký běh nebo volno. Kvalitu umí i přesunout na jiný den."],
+      ["Počasí trénink nezruší", "Když napíšu, že nemůžu ven, Čip navrhne náhradu: pás, kolo nebo posilování."],
+      ["Po pauze se vracím postupně", "Čím delší výpadek, tím pomalejší návrat. Do plných kilometrů neskáču hned první týden."],
+    ],
+  },
+];
+const does = [
+  ["Příprava tréninků", "Skládá plán podle cíle a mých vlastních tempových zón."],
+  ["Hodnocení", "Projde odběhnutý trénink a řekne, co vyšlo a co příště jinak."],
+  ["Odpovědi na otázky", "Když mám těžké nohy nebo málo času, poradím se s ním."],
+];
+const doesNot = [
+  ["Poslední slovo", "Změny plánu i zápisy v deníku schvaluju já."],
+  ["Zdraví", "To řeším s lékařem. Na web zdravotní údaje nedávám."],
+  ["Zážitky a názory", "Závody, zkušenosti a názory v článcích jsou moje. AI mi jen pomáhá s psaním."],
+];
+---
+
+<BaseLayout
+  title="AI trenér Čip"
+  description="AI trenér, kterého jsem postavil nad vlastními tréninkovými daty z let 2025–2026."
+>
+  <section class="relative isolate overflow-hidden bg-accent text-white">
+    <TrackLines />
+    <div class="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+      <h1 class="text-5xl leading-none font-extrabold text-white sm:text-7xl lg:text-8xl">Čip, můj AI trenér</h1>
+      <div class="mt-8 grid items-end gap-8 md:grid-cols-2">
+        <p class="text-lg text-blue-50 sm:text-xl">
+          Postavil jsem ho nad vlastními tréninkovými daty z let 2025–2026. Připravuje mi tréninky,
+          hodnotí je a pomáhá mi na cestě k maratonu pod 3 hodiny.
+        </p>
+        <div class="space-y-3">
+          <p class="ml-auto w-fit max-w-[85%] rounded-3xl bg-blue-950 px-5 py-3.5 text-white">
+            Dneska mám těžké nohy. Co s tím?
+          </p>
+          <p class="w-fit max-w-[90%] rounded-3xl bg-white px-5 py-3.5 text-ink">
+            Intervaly dnes vynecháme. Dej si 40 minut volně a kvalitu přesuneme na čtvrtek, když
+            budou nohy lepší.
+          </p>
+          <p class="text-sm text-blue-100">Ukázka rozhovoru</p>
+        </div>
+      </div>
+    </div>
+    <!-- snímek přesahuje z tmavého pruhu do bílé -->
+    <div class="mt-12 bg-linear-to-b from-transparent from-50% to-white to-50%">
+      <figure class="mx-auto max-w-6xl px-5">
+        <picture>
+          <source media="(max-width: 639px)" srcset="/images/trener/cesta-do-berlina-mobil.webp" width="1076" height="644" />
+          <img
+            src="/images/trener/cesta-do-berlina.webp"
+            alt="Aplikace: fáze přípravy vyznačené na trati berlínského půlmaratonu"
+            width="2405"
+            height="929"
+            class="w-full max-sm:rounded-2xl"
+          />
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-5">
+    <section class="pt-16 sm:pt-24">
+      <h2 class="text-3xl sm:text-4xl">Jak spolu trénujeme</h2>
+      <ol class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map(([t, b]) => (
+            <li class="rounded-3xl bg-surface p-6 last:bg-accent last:text-white">
+              <h3 class="text-xl text-current">{t}</h3>
+              <p class="mt-2">{b}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <figure class="mt-10">
+        <div class="overflow-x-auto">
+          <img
+            src="/images/trener/rozbor-useku.webp"
+            alt="Aplikace: tabulka úseků tréninku 4 × 2 km s časy a tempy"
+            width="2405"
+            height="1029"
+            loading="lazy"
+            class="w-full min-w-[640px]"
+          />
+        </div>
+        <figcaption class="mt-3 text-muted">Úseky tréninku 4 × 2 km tak, jak je vidím v aplikaci.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pt-16 sm:pt-24">
+      <h2 class="text-3xl sm:text-4xl">Kdo je kdo v aplikaci</h2>
+      <ul class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-3">
+        {
+          team.map(([t, b]) => (
+            <li class="border-t-4 border-accent pt-5">
+              <h3 class="text-2xl">{t}</h3>
+              <p class="mt-2">{b}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid items-center gap-10 pt-16 sm:pt-24 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Z čeho vychází</h2>
+        <p class="mt-6 font-heading text-6xl leading-none font-extrabold text-accent sm:text-8xl">367 běhů</p>
+        <p class="mt-5 text-lg">
+          Od ledna 2025 do prosince 2026 z nich vznikl osobní profil: prahové tempo, tempové zóny
+          a to, co je pro mě běžné. Podle něj se počítají tempa v plánu.
+        </p>
+        <p class="mt-4 text-lg">
+          Rozhovor vede obecný jazykový model Gemini, který k tomu dostane můj profil, plán
+          a poslední tréninky.
+        </p>
+      </div>
+      <figure class="mx-auto w-full max-w-sm">
+        <img
+          src="/images/trener/chat-cip.webp"
+          alt="Aplikace: chat s Čipem, text zpráv je rozmazaný"
+          width="1238"
+          height="1745"
+          loading="lazy"
+          class="w-full drop-shadow-xl"
+        />
+        <figcaption class="mt-3 text-center text-sm text-muted">Text zpráv je schválně rozmazaný.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pt-16 sm:pt-24">
+      <h2 class="text-3xl sm:text-4xl">Podle čeho se Čip rozhoduje</h2>
+      <div class="mt-4 max-w-2xl space-y-4 text-lg">
+        <p>
+          Nedostávám náhodně vygenerovaný plán ani univerzální tabulku z internetu. Čip se drží
+          pravidel, která jsem mu nastavil podle vlastních zkušeností.
+        </p>
+        <p>
+          Tempa, zátěž i připravenost počítají pevné vzorce. Umělá inteligence výsledek vysvětlí
+          a vybírá jen z úprav, které jsem jí dovolil. Každý návrh pak projde kontrolou, jestli
+          pravidla neporušuje, a nakonec ho schvaluju já.
+        </p>
+      </div>
+      {
+        ruleGroups.map(({ title, items }) => (
+          <div class="mt-10">
+            <h3 class="text-2xl">{title}</h3>
+            <ul class="mt-4 grid gap-x-12 md:grid-cols-2">
+              {items.map(([t, b]) => (
+                <li class="border-t border-line py-5">
+                  <h4 class="text-lg">{t}</h4>
+                  <p class="mt-1 text-muted">{b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <figure class="mt-6 grid items-center gap-8 rounded-3xl bg-surface p-6 sm:p-10 md:grid-cols-2">
+        <figcaption>
+          <h3 class="text-2xl sm:text-3xl">Když nemůžu ven</h3>
+          <p class="mt-3 text-lg">
+            Aplikace nabídne tři náhrady a převede na ně původní trénink. Vyberu si jednu a návrh
+            schválím.
+          </p>
+        </figcaption>
+        <img
+          src="/images/trener/nemuzu-ven.webp"
+          alt="Aplikace: náhrada za trénink venku, běžecký pás, kolo nebo síla"
+          width="1230"
+          height="990"
+          loading="lazy"
+          class="w-full rounded-2xl"
+        />
+      </figure>
+      <div class="mt-6 rounded-3xl bg-accent p-6 text-white sm:p-10">
+        <h3 class="text-2xl text-white sm:text-3xl">Jak to vypadá v praxi</h3>
+        <p class="mt-3 max-w-3xl text-lg">
+          V plánu je 4 × 2 km, ale nohy jsou unavené. Čip navrhne 3 × 2 km a zbytek tréninku nechá
+          být. Já změnu schválím, nebo zamítnu.
+        </p>
+      </div>
+      <p class="mt-5 text-muted">
+        Všechno je nastavené na mě, takže to není plán, který by měl převzít někdo jiný.
+      </p>
+    </section>
+
+    <section class="grid gap-12 pt-16 sm:pt-24 md:grid-cols-2">
+      {
+        [
+          ["Co má na starosti", does],
+          ["Co mu nenechávám", doesNot],
+        ].map(([title, items]) => (
+          <div>
+            <h2 class="text-2xl">{title}</h2>
+            <ul class="mt-4">
+              {(items as string[][]).map(([t, b]) => (
+                <li class="border-t border-line py-4">
+                  <h3 class="text-lg">{t}</h3>
+                  <p class="mt-1 text-muted">{b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="pt-16 sm:pt-24">
+      <h2 class="text-3xl sm:text-4xl">Osobní projekt, který se teprve vyvíjí</h2>
+      <div class="mt-6 grid gap-x-12 gap-y-4 text-lg md:grid-cols-2">
+        <p>
+          Nestačilo říct AI, ať mi postaví trenéra. Víc než rok jsem poctivě sbíral data
+          a k tréninkům si psal vlastní hodnocení. Teprve díky tomu má systém správný kontext.
+        </p>
+        <p>
+          Bez chyb určitě není a pořád ho upravuju. Zkouším, co nové možnosti v tréninku dovolí.
+          Možná je to slepá větev, možná ne. To ukáže čas.
+        </p>
+        <p>
+          Postavil jsem ho jen pro sebe, podle svých požadavků a zkušeností. Veřejně ho sdílet
+          nebudu.
+        </p>
+        <p>
+          Jestli vás ale zajímá, co fungovalo a co ne, rád se o zkušenosti podělím.{" "}
+          <a href="/kontakt" class="font-bold text-accent underline underline-offset-4 hover:no-underline">Napište mi</a>
+        </p>
+      </div>
+    </section>
+
+    {
+      latest && (
+        <section class="mt-14 grid items-center gap-8 rounded-3xl bg-surface p-6 sm:p-10 md:grid-cols-2">
+          <div>
+            <h2 class="text-2xl">Podívejte se do deníku</h2>
+            <p class="mt-2 text-muted">U každého týdne najdete rozbor od AI i moji poznámku.</p>
+            <a
+              href="/denik"
+              class="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-body"
+            >
+              Otevřít deník
+            </a>
+          </div>
+          <WeekBars days={latest.data.days} />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

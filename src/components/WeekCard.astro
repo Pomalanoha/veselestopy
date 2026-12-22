@@ -1,0 +1,72 @@
+---
+import { formatRange, kinds, type Week } from "../utils/denik";
+import WeekBars from "./WeekBars.astro";
+import WeekStats from "./WeekStats.astro";
+interface Props {
+  week: Week;
+  heading?: "h1" | "h2";
+}
+const { week, heading: H = "h2" } = Astro.props;
+const { data } = week;
+---
+
+<section>
+  <div class="grid items-end gap-10 rounded-3xl bg-surface p-6 sm:p-10 lg:grid-cols-2">
+    <div>
+      <p class="text-muted">{formatRange(data.start, data.end)}</p>
+      <H class="mt-1 text-3xl leading-tight font-extrabold text-balance sm:text-4xl">Týden {data.week}: {data.title}</H>
+      <div class="mt-8"><WeekStats week={week} large /></div>
+    </div>
+    <WeekBars days={data.days} large />
+  </div>
+
+  <div class="mt-10 grid gap-10 lg:grid-cols-5">
+    <ul class="lg:col-span-3">
+      {
+        data.days.map((d) => (
+          <li class="flex items-start gap-4 border-t border-line py-3.5">
+            <span class="w-7 shrink-0 font-bold text-ink">{d.day}</span>
+            <div class="min-w-0 flex-1">
+              <p class={d.kind === "volno" ? "text-muted" : "font-semibold text-ink"}>{d.name}</p>
+              {d.detail && <p class="text-sm text-muted">{d.detail}</p>}
+            </div>
+            {d.kind !== "volno" && (
+              <span
+                class={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
+                  d.kind === "kvalita" || d.kind === "zavod"
+                    ? "bg-accent-soft text-accent"
+                    : "bg-surface text-body"
+                }`}
+              >
+                {kinds[d.kind].label}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="space-y-5 lg:col-span-2">
+      <div class="rounded-3xl bg-accent p-6 text-white">
+        <h3 class="text-xl text-white">AI rozbor</h3>
+        <p class="mt-2 text-lg">{data.ai}</p>
+        {data.sample && <p class="mt-3 text-sm text-blue-100">Ukázkový zápis pro testovací verzi.</p>}
+      </div>
+      {
+        data.feeling && (
+          <div class="rounded-3xl bg-surface p-6">
+            <h3 class="text-xl">Jak jsem to cítil já</h3>
+            <p class="mt-2">{data.feeling}</p>
+          </div>
+        )
+      }
+      {
+        data.article && (
+          <a href={`/clanky/${data.article}`} class="inline-block font-semibold text-ink underline underline-offset-4 hover:text-accent">
+            Celý příběh týdne v článku
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

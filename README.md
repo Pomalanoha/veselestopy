@@ -39,6 +39,7 @@ kategorie. Vše se ukládá rovnou do Markdown souborů v `src/content/clanky/`.
 ```
 src/
 ├─ content/clanky/        # ČLÁNKY (Markdown soubory) — sem se píše obsah
+├─ content/denik/         # DENÍK: jeden soubor = jeden týden
 ├─ data/
 │  ├─ site.ts             # název, autor, sociální sítě, partneři
 │  └─ categories.ts       # kategorie blogu
@@ -71,3 +72,15 @@ Tady začíná text článku v Markdownu…
 ```
 
 Vizuální editor (TinaCMS) se doplní v dalším kroku — pak půjde psát „klikací" cestou s náhledem.
+
+## Tréninkový deník
+
+Jeden soubor ve `src/content/denik/` je jeden týden (např. `2025-38.md`). Na webu se
+ukáže až s `approved: true`. `sample: true` označí ukázkový zápis, ten je vidět jen na testovací verzi.
+Popis polí je v `src/content.config.ts`.
+
+## Testovací verze (UAT)
+
+Větev `uat` je testovací. Web sestavený z jiné větve než `main` má nahoře pruh
+„Testovací verze webu“, vyhledávače ho neindexují a neobsahuje editor `/admin`
+(ten ukládá do `main`, tedy na ostrý web).

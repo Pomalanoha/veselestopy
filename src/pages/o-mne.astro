@@ -1,89 +1,122 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import TrackLines from "../components/TrackLines.astro";
 import { site } from "../data/site";
 
 const img = (id: string) => `/images/${id}.jpg`;
 
-// Střídavé bloky: obrázek + text (zig-zag jako na původním webu)
-const blocks = [
+// Největší momenty, všechno vychází z textů níže a z článku o Budapešti
+const facts = [
+  ["1949", "Děda vyhrál Závod míru"],
+  ["2012", "Mistr světa v ricochetu"],
+  ["3:01:29", "Maraton v Budapešti"],
+];
+
+const story = [
   {
-    image: img("AfsEFbYNQX0uUk631BwPrnQoJM"),
-    alt: "Jan Veselý, MS Ricochet",
-    imageLeft: true,
+    title: "Sport máme v rodině",
+    image: img("6A4MtsO3UIsKUxnofsMvkt0I4"),
+    alt: "Dědeček po vítězství v Závodě míru",
     paragraphs: [
       "Sport byl a vždy bude nedílnou součástí mého života. Už od útlého dětství jsem se aktivně věnoval různým sportům, počínaje národní házenou a atletikou v SK Jeseniova. Nicméně, mým hlavním sportem se stal squash, který mě naprosto pohltil.",
       "Sportovní duch se v naší rodině dědí z generace na generaci. Zvláštní místo v naší rodinné historii zaujímá můj dědeček, který v roce 1949 vyhrál Závod míru, což byl v té době obrovský sportovní úspěch.",
     ],
   },
   {
-    image: img("6A4MtsO3UIsKUxnofsMvkt0I4"),
-    alt: "Dědeček – Závod míru",
-    imageLeft: false,
+    title: "Squash a ricochet",
+    image: img("AfsEFbYNQX0uUk631BwPrnQoJM"),
+    alt: "Jan Veselý s pohárem z mistrovství světa v ricochetu",
     paragraphs: [
       "Ačkoli jsem se nevydal přesně v dědečkových šlépějích, sportovní vášeň mě provází celým životem. Po zkušenostech s různými sporty jsem se naplno oddal squashi a ricochetu. Ve squashi jsem v juniorských kategoriích dosáhl několika titulů Mistra České republiky a v ricochetu jsem se stal dokonce Mistrem světa v roce 2012, což je pro mě doposud jedinečný úspěch.",
-    ],
-  },
-  {
-    image: img("tNFBON400M89KfmygoORkEykuFU"),
-    alt: "Jan Veselý, Lavaredo 50K",
-    imageLeft: true,
-    paragraphs: [
       "Moje squashová kariéra mě dovedla až k získání trenérské licence II. třídy a k 4. místu na Mistrovství České republiky ve squashi.",
-      "Po ukončení profesionální squashové kariéry jsem se s nadšením vrhl na běh. Stále se snažím posouvat své limity a objevovat nové výzvy.",
-    ],
-  },
-  {
-    image: img("Wml6UGLdyWDd0PsWkOix18FVrM"),
-    alt: "Jan Veselý, Kolo pro život",
-    imageLeft: false,
-    objectPos: "top",
-    paragraphs: [
-      "Kromě běhu jsem se občas zúčastnil i závodů na horských kolech v rámci seriálu Kolo pro život, kde se mi dokonce podařilo jeden závod na 32 km vyhrát.",
     ],
   },
 ];
 ---
 
 <BaseLayout title="O mně">
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-surface">
-    <span class="absolute top-10 left-[18%] h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
-    <span class="absolute top-24 right-[20%] h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
-    <span class="absolute bottom-12 left-[30%] h-1 w-1 rounded-full bg-zinc-300"></span>
-    <div class="mx-auto max-w-6xl px-5 py-14 text-center">
-      <img
-        src={site.portrait}
-        alt={site.author}
-        class="mx-auto h-24 w-24 object-contain"
-      />
-      <h1 class="mt-5 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-        Něco málo o mně
-      </h1>
-      <div class="mt-6 flex justify-center"><SocialLinks /></div>
+  <section class="overflow-hidden bg-accent-soft">
+    <div class="mx-auto grid max-w-6xl items-center gap-x-10 gap-y-6 px-5 py-10 sm:grid-cols-[1fr_auto] sm:py-14">
+      <div>
+        <h1 class="text-4xl font-extrabold sm:text-6xl">Něco málo o mně</h1>
+        <SocialLinks class="mt-6 text-ink" />
+      </div>
+      <img src={site.portrait} alt={site.author} class="h-32 w-32 object-contain max-sm:-ml-6 max-sm:row-start-1 sm:h-52 sm:w-52" />
     </div>
   </section>
 
-  <!-- Střídavé bloky -->
-  <div class="mx-auto max-w-5xl space-y-16 px-5 py-16 sm:space-y-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <dl class="grid gap-x-12 gap-y-7 pt-12 sm:grid-cols-3 sm:pt-16">
+      {
+        facts.map(([value, label]) => (
+          <div class="flex flex-col-reverse border-t-4 border-accent pt-4">
+            <dt class="mt-1 text-lg">{label}</dt>
+            <dd class="font-heading text-5xl leading-none font-extrabold text-accent lg:text-6xl">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
     {
-      blocks.map((b) => (
-        <section class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      story.map((b, i) => (
+        <section class="grid items-center gap-8 pt-16 sm:pt-24 md:grid-cols-5 md:gap-16">
           <img
             src={b.image}
             alt={b.alt}
             loading="lazy"
-            class={`aspect-[4/3] w-full rounded-3xl border border-line object-cover ${
-              b.objectPos === "top" ? "object-top" : "object-center"
-            } ${b.imageLeft ? "" : "md:order-2"}`}
+            class={`aspect-[4/5] w-full rounded-3xl object-cover md:col-span-2 ${i % 2 ? "md:order-2" : ""}`}
           />
-          <div class={b.imageLeft ? "" : "md:order-1"}>
-            {b.paragraphs.map((p) => (
-              <p class="mb-4 text-lg leading-relaxed text-body last:mb-0">{p}</p>
-            ))}
+          <div class="md:col-span-3">
+            <h2 class="text-3xl sm:text-4xl">{b.title}</h2>
+            {b.paragraphs.map((p) => <p class="mt-5 text-lg leading-relaxed">{p}</p>)}
           </div>
         </section>
       ))
     }
   </div>
+
+  <!-- Běh: hlavní část stránky -->
+  <section class="relative isolate mt-16 overflow-hidden bg-accent text-white sm:mt-24">
+    <TrackLines />
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 md:grid-cols-2 md:gap-14">
+      <img
+        src={img("tNFBON400M89KfmygoORkEykuFU")}
+        alt="Jan Veselý v cíli závodu Lavaredo 50K"
+        loading="lazy"
+        class="aspect-[3/2] w-full rounded-3xl object-cover md:order-2"
+      />
+      <div>
+        <h2 class="text-3xl text-white sm:text-5xl">A pak přišel běh</h2>
+        <p class="mt-5 text-lg leading-relaxed text-blue-50">
+          Po ukončení profesionální squashové kariéry jsem se s nadšením vrhl na běh. Stále se snažím posouvat své
+          limity a objevovat nové výzvy.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/denik" class="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-line">
+            Můj tréninkový deník
+          </a>
+          <a href="/clanky" class="inline-flex rounded-full border border-white px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-ink">
+            Články
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-16 sm:pt-24 md:grid-cols-5 md:gap-16">
+    <img
+      src={img("Wml6UGLdyWDd0PsWkOix18FVrM")}
+      alt="Jan Veselý po závodě Kolo pro život"
+      loading="lazy"
+      class="aspect-[4/5] w-full rounded-3xl object-cover object-top md:col-span-2"
+    />
+    <div class="md:col-span-3">
+      <h2 class="text-3xl sm:text-4xl">Občas i na kole</h2>
+      <p class="mt-5 text-lg leading-relaxed">
+        Kromě běhu jsem se občas zúčastnil i závodů na horských kolech v rámci seriálu Kolo pro život, kde se mi
+        dokonce podařilo jeden závod na 32 km vyhrát.
+      </p>
+    </div>
+  </section>
 </BaseLayout>

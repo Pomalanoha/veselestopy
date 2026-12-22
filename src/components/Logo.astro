@@ -6,7 +6,7 @@ interface Props {
 const { class: cls = "" } = Astro.props;
 ---
 
-<span class={`inline-flex items-center gap-2 ${cls}`}>
+<span class={`inline-flex items-center gap-2 ${cls || "text-ink"}`}>
   <svg
     width="56"
     height="40"
@@ -16,8 +16,7 @@ const { class: cls = "" } = Astro.props;
     stroke-width="2.4"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="text-ink"
-    aria-hidden="true"
+     aria-hidden="true"
   >
     <!-- sluníčko -->
     <circle cx="9" cy="7" r="2.4"></circle>
@@ -32,7 +31,7 @@ const { class: cls = "" } = Astro.props;
     <!-- stan -->
     <path d="M3 38l5-8 5 8M8 30v8"></path>
   </svg>
-  <span class="font-heading text-lg font-extrabold tracking-tight text-ink"
+  <span class="font-heading text-lg font-extrabold tracking-tight"
     >#veselestopy</span
   >
 </span>

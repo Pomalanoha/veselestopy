@@ -1,0 +1,26 @@
+---
+// Modrá běžecká dráha (jako na Olympijském stadionu v Berlíně) na pozadí sekce.
+// Rodič musí mít třídy "relative isolate overflow-hidden bg-accent".
+const cx = 830;
+const cy = -140;
+const outer = 720;
+const lane = 34;
+const lanes = 6;
+const path = (r: number) => `M-20 ${cy + r}H${cx}A${r} ${r} 0 0 0 ${cx + r} ${cy}`;
+const middle = outer - (lane * lanes) / 2;
+---
+
+<svg
+  class="absolute inset-0 -z-10 h-full w-full opacity-35 sm:[mask-image:linear-gradient(to_right,transparent_38%,black_65%)] sm:opacity-100"
+  viewBox="0 0 1440 600"
+  preserveAspectRatio="xMaxYMax slice"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d={path(middle)} stroke="#1d4ed8" stroke-width={lane * lanes}></path>
+  {
+    Array.from({ length: lanes + 1 }, (_, i) => (
+      <path d={path(outer - i * lane)} stroke="#fff" stroke-opacity="0.45" stroke-width="2.5" />
+    ))
+  }
+</svg>

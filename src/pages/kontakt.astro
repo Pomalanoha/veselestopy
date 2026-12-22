@@ -5,63 +5,71 @@ import { email } from "../data/site";
 ---
 
 <BaseLayout title="Kontakt">
-  <section class="mx-auto max-w-2xl px-5 pt-14">
-    <h1 class="font-heading text-3xl font-extrabold text-ink sm:text-4xl">
+  <section class="bg-accent-soft">
+    <div class="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <h1 class="text-4xl font-extrabold text-balance sm:text-6xl">
       Pojďme mluvit 🙂
     </h1>
-    <p class="mt-4 text-muted">
+    <p class="mt-4 max-w-xl text-lg">
       Pokud potřebuješ pomoc nebo máš nějaké dotazy, neváhej se na mě obrátit.
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-4">
       <a
         href={`mailto:${email}`}
-        class="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+        class="inline-flex items-center rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
       >
         {email}
       </a>
       <SocialLinks />
     </div>
 
-    <form id="contact-form" class="mt-10 space-y-4">
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-12">
+    <form id="contact-form" class="max-w-2xl space-y-4">
       <div class="grid gap-4 sm:grid-cols-2">
         <input
           name="name"
           type="text"
           required
           placeholder="Jméno"
-          class="w-full rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none focus:border-ink"
+          aria-label="Jméno"
+          class="w-full rounded-2xl border border-transparent bg-surface px-5 py-3.5 text-ink outline-none focus:border-accent focus:bg-white"
         />
         <input
           name="email"
           type="email"
           placeholder="Email"
-          class="w-full rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none focus:border-ink"
+          aria-label="Email"
+          class="w-full rounded-2xl border border-transparent bg-surface px-5 py-3.5 text-ink outline-none focus:border-accent focus:bg-white"
         />
       </div>
       <input
         name="subject"
         type="text"
         placeholder="Předmět"
-        class="w-full rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none focus:border-ink"
+        aria-label="Předmět"
+        class="w-full rounded-2xl border border-transparent bg-surface px-5 py-3.5 text-ink outline-none focus:border-accent focus:bg-white"
       />
       <textarea
         name="message"
         rows="6"
         required
         placeholder="Zpráva"
-        class="w-full rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none focus:border-ink"
+        aria-label="Zpráva"
+        class="w-full rounded-2xl border border-transparent bg-surface px-5 py-3.5 text-ink outline-none focus:border-accent focus:bg-white"
       ></textarea>
       <button
         type="submit"
-        class="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
+        class="inline-flex items-center rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
       >
         Odeslat
       </button>
     </form>
     <p class="mt-3 text-xs text-muted">
-      Tlačítko otevře tvého e-mailového klienta. (Pro odesílání přímo z webu lze
-      později napojit službu jako Formspree.)
+      Tlačítko otevře tvůj e-mail s připravenou zprávou.
     </p>
   </section>
 </BaseLayout>

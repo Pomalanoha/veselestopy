@@ -1,0 +1,40 @@
+---
+import { kinds, type Week } from "../utils/denik";
+interface Props {
+  /** velký graf na barevném pozadí */
+  large?: boolean;
+  days: Week["data"]["days"];
+}
+// víc tréninků v jednom dni → ukázat ten nejnáročnější
+const byDay = new Map<string, Props["days"][number]>();
+for (const d of Astro.props.days) {
+  const prev = byDay.get(d.day);
+  if (!prev || kinds[d.kind].level > kinds[prev.kind].level) byDay.set(d.day, d);
+}
+const days = [...byDay.values()];
+// týden skoro bez tréninku: na mobilu nižší graf, ať nad ním není velké prázdno
+const quiet = days.every((d) => kinds[d.kind].level < 50);
+const { large = false } = Astro.props;
+const hard = (k: string) => k === "kvalita" || k === "zavod";
+---
+
+<figure>
+  <div
+    class={`flex items-end gap-2 ${large ? `${quiet ? "h-28" : "h-52"} sm:h-72 sm:gap-3` : "h-36"}`}
+    role="img"
+    aria-label={`Náročnost dnů: ${days.map((d) => `${d.day} ${kinds[d.kind].label}`).join(", ")}`}
+  >
+    {
+      days.map((d, i) => (
+        <div
+          class={`week-bar flex-1 ${large ? "rounded-xl" : "rounded-lg"} ${hard(d.kind) ? "bg-accent" : d.kind === "volno" ? "bg-line" : "bg-zinc-400"}`}
+          style={`height: ${kinds[d.kind].level}%; animation-delay: ${i * 60}ms`}
+        />
+      ))
+    }
+  </div>
+  <div class="mt-2 flex gap-2 text-center text-xs font-semibold text-muted" aria-hidden="true">
+    {days.map((d) => <span class="flex-1">{d.day}</span>)}
+  </div>
+  <figcaption class="mt-2 text-xs text-muted">Náročnost podle druhu tréninku</figcaption>
+</figure>

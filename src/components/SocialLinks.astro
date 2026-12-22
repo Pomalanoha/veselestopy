@@ -13,7 +13,7 @@ const icons: Record<string, string> = {
 };
 ---
 
-<ul class={`flex items-center gap-5 ${cls}`}>
+<ul class={`flex items-center gap-5 ${cls || "text-ink"}`}>
   {
     socials.map((s) => (
       <li>
@@ -21,7 +21,7 @@ const icons: Record<string, string> = {
           href={s.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="block text-ink transition hover:text-muted"
+          class="block transition hover:opacity-60"
           aria-label={s.label}
         >
           <svg

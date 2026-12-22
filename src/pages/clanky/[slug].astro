@@ -35,7 +35,7 @@ const { Content } = await render(article);
           </span>
         )
       }
-      <h1 class="mt-2 font-heading text-3xl font-extrabold text-ink sm:text-4xl">
+      <h1 class="mt-2 text-4xl leading-tight font-extrabold text-balance sm:text-5xl">
         {data.title}
       </h1>
       <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
@@ -59,7 +59,7 @@ const { Content } = await render(article);
         <img
           src={data.cover}
           alt={data.title}
-          class="mb-10 w-full rounded-3xl border border-line object-cover"
+          class="mb-10 w-full rounded-3xl object-cover"
         />
       )
     }
@@ -72,10 +72,10 @@ const { Content } = await render(article);
 
       <div class="pt-12">
         <a
-          href="/"
-          class="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface"
+          href="/clanky"
+          class="inline-flex rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-body"
         >
-          ← Zpět na úvod
+          Všechny články
         </a>
       </div>
     </article>

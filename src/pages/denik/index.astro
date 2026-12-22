@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DenikTabs from "../../components/DenikTabs.astro";
+import WeekLabel from "../../components/WeekLabel.astro";
+import WeekCard from "../../components/WeekCard.astro";
+import { formatKm, formatRange, getWeeks } from "../../utils/denik";
+
+const [latest, ...older] = await getWeeks();
+---
+
+<BaseLayout title="Tréninkový deník" description="Týdny tréninku s AI rozborem a mojí vlastní poznámkou.">
+  <div class="mx-auto max-w-6xl px-5 pt-12">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h1 class="text-4xl font-extrabold sm:text-6xl">Tréninkový deník</h1>
+        <p class="mt-4 max-w-xl text-lg text-muted">
+          Co jsem odběhal, jak to vidí AI a jak jsem se u toho cítil.
+        </p>
+      </div>
+      <DenikTabs active="tydny" />
+    </div>
+
+    <div class="mt-8">
+      {latest ? <WeekCard week={latest} /> : <p class="text-muted">První zápis teprve přibude.</p>}
+    </div>
+
+    {
+      older.length > 0 && (
+        <section class="pt-14">
+          <h2 class="text-2xl">Starší týdny</h2>
+          <ul class="mt-5">
+            {older.map((w) => (
+              <li>
+                <a
+                  href={`/denik/${w.id}`}
+                  class="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t border-line py-6"
+                >
+                  <span class="font-heading text-2xl font-extrabold text-ink group-hover:text-accent">
+                    Týden {w.data.week}: {w.data.title}
+                    {w.data.label && <WeekLabel text={w.data.label} />}
+                  </span>
+                  <span class="text-sm text-muted">
+                    {formatRange(w.data.start, w.data.end)} · {formatKm(w.data.km)} · {w.data.time}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

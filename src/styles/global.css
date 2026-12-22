@@ -16,6 +16,8 @@
   --color-muted: #71717a; /* sekundární text */
   --color-surface: #f4f4f5; /* světlé pozadí sekcí */
   --color-line: #e4e4e7; /* linky / okraje */
+  --color-accent: #2563eb; /* kvalitní tréninky a AI rozbor */
+  --color-accent-soft: #eff4ff;
   --color-dark: #09090b; /* patička */
 }
 
@@ -30,23 +32,39 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  color: var(--color-ink);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+/* ve vrstvě base, aby barvu nadpisu šlo přepsat třídou (text-white na tmavém pozadí) */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Sloupce týdne při načtení vyrostou */
+@media (prefers-reduced-motion: no-preference) {
+  .week-bar {
+    transform-origin: bottom;
+    animation: week-bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes week-bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
 }
 
 /* Obsah článku (renderovaný Markdown) */
 .prose-article {
   --tw-prose-body: var(--color-body);
   --tw-prose-headings: var(--color-ink);
-  --tw-prose-links: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: transparent;
   --tw-prose-bullets: var(--color-muted);
@@ -54,12 +72,12 @@ h6 {
   --tw-prose-td-borders: var(--color-line);
 }
 
-/* Citace jako šedá "bublina" (jako na původním webu) */
+/* Citace jako světle modrá bublina */
 .prose-article blockquote {
   margin: 1.75rem 0;
   border: 0;
   border-radius: 1.25rem;
-  background: var(--color-surface);
+  background: var(--color-accent-soft);
   padding: 1.1rem 1.4rem;
   font-style: normal;
   font-weight: 400;
