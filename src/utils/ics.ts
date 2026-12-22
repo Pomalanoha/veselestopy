@@ -82,5 +82,12 @@ export function parseICS(text: string): CalEvent[] {
       else if (name === "DTSTART") cur.start = parseDT(key, val);
     }
   }
-  return events;
+  // stejný trénink bývá v kalendáři dvakrát (z více zdrojů) → ukázat jednou
+  const seen = new Set<string>();
+  return events.filter((e) => {
+    const key = `${e.date}|${e.time}|${e.title}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
