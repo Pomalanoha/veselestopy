@@ -1,13 +1,21 @@
 ---
-// Krajina na úvodu: kopce jako v logu, východ slunce a běžec na hřebeni.
-// Rodič musí mít třídy "relative isolate overflow-hidden bg-accent".
+// Krajina na úvodu: kopce jako v logu, východ slunce a běžec na běžecké dráze.
+// Rodič musí mít třídy "relative isolate overflow-hidden" a světlé pozadí.
 const trees = [
-  [905, 268, 1],
-  [935, 262, 1.35],
-  [968, 262, 0.9],
-  [1352, 252, 1.2],
-  [1384, 258, 1.6],
-  [1418, 262, 1.1],
+  [905, 262, 1],
+  [935, 257, 1.35],
+  [968, 256, 0.9],
+  [1352, 250, 1.2],
+  [1384, 254, 1.6],
+  [1418, 255, 1.1],
+];
+// okraj dráhy; další čáry jsou stejná křivka posunutá níž (blíž k nám jsou širší)
+const edge = "C300 336 520 322 760 292S1080 258 1200 262s170 2 260-8";
+const lanes = [6, 22, 42, 66];
+const numbers = [
+  [1, 1016, 283, 13],
+  [2, 1004, 303, 16],
+  [3, 990, 329, 19],
 ];
 ---
 
@@ -20,20 +28,24 @@ const trees = [
 >
   <circle cx="1290" cy="186" r="44" fill="#ff7a59"></circle>
   <!-- hory v pozadí -->
-  <path d="M420 360L700 250 790 278 960 160 1040 214 1120 176 1230 236 1330 190 1440 240V360z" fill="#4b80f3"></path>
+  <path d="M420 360L700 250 790 278 960 160 1040 214 1120 176 1230 236 1330 190 1440 240V360z" fill="#a9c3fb"></path>
   <path d="M960 160l-38 27 22 4 14-10 18 12 18-10zM1120 176l-26 14 17 5 11-7 14 9 14-5z" fill="#fff"></path>
   <!-- střední hřeben -->
-  <path d="M0 340C240 300 420 330 640 290S960 220 1130 250s220-10 310-24V360H0z" fill="#1d4ed8"></path>
-  <!-- přední hřeben -->
-  <path d="M0 360C300 330 520 318 760 288S1080 256 1200 262s160 4 240-6V360z" fill="#1e3a8a"></path>
+  <path d="M0 345C240 310 420 332 640 294S960 224 1130 250s220-10 310-24V360H0z" fill="#7ba3f8"></path>
   {trees.map(([x, y, s]) => (
-    <path transform={`translate(${x} ${y}) scale(${s})`} d="M-2 6v-8h-11L-3-15h-6L0-32 9-15H3L13-2H2v8z" fill="#1e3a8a" />
+    <path transform={`translate(${x} ${y}) scale(${s})`} d="M-2 16v-18h-11L-3-15h-6L0-32 9-15H3L13-2H2v18z" fill="#1d4ed8" />
   ))}
-  <!-- cesta -->
-  <path d="M1010 360C1060 330 1210 330 1180 300S1110 280 1150 263" stroke="#fff" stroke-opacity="0.9" stroke-width="5" stroke-dasharray="12 11"></path>
+  <!-- běžecká dráha -->
+  <path d={`M0 360${edge}V360z`} fill="#2563eb"></path>
+  {lanes.map((y, i) => (
+    <path transform={`translate(0 ${y})`} d={`M0 360${edge}`} stroke="#fff" stroke-width={2 + i * 0.5} />
+  ))}
+  <g fill="#fff" class="font-heading" font-weight="800" text-anchor="middle">
+    {numbers.map(([n, x, y, size]) => <text x={x} y={y} font-size={size}>{n}</text>)}
+  </g>
   <!-- běžec -->
-  <g transform="translate(1158 221) scale(2.300)" stroke="#fff" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="5" cy="-14" r="4.200" fill="#fff" stroke="none"></circle>
+  <g transform="translate(1158 236) scale(2.300)" stroke="#172554" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5" cy="-14" r="4.200" fill="#172554" stroke="none"></circle>
     <path d="M2-7L-3 3l7 5-2 9M-3 3l-4 7-7 1M2-7l-8 2-3 6M2-7l5 6 6-1"></path>
   </g>
 </svg>

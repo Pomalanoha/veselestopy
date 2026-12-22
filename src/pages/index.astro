@@ -21,16 +21,16 @@ const rest = all.filter((a) => a.id !== featured?.id);
 
 <BaseLayout>
   <!-- Nízký úvod s kreslenou krajinou -->
-  <section class="relative isolate overflow-hidden bg-accent text-white">
+  <section class="relative isolate overflow-hidden bg-accent-soft">
     <HillsScene />
     <div class="mx-auto max-w-6xl px-5 pt-9 pb-36 sm:pt-12 lg:pb-28">
-      <h1 class="max-w-xl text-white">
-        <span class="block text-lg font-bold">{site.author}, běžecký deník</span>
+      <h1 class="max-w-xl">
+        <span class="block text-lg font-bold text-accent">{site.author}, běžecký deník</span>
         <span class="mt-2 block text-4xl leading-[1.05] text-balance sm:text-6xl">
           Cesta k maratonu pod 3 hodiny
         </span>
       </h1>
-      <p class="mt-4 max-w-md text-blue-50 sm:text-lg">{site.nextRace}</p>
+      <p class="mt-4 max-w-md text-body sm:text-lg">{site.nextRace}</p>
     </div>
   </section>
 
@@ -58,12 +58,12 @@ const rest = all.filter((a) => a.id !== featured?.id);
   }
 
   <!-- Kolik chybí k cíli -->
-  <a href={site.gap.href} class="group mt-16 block bg-accent text-white sm:mt-24">
-    <div class="mx-auto flex max-w-6xl flex-col gap-x-12 gap-y-2 px-5 py-7 sm:py-8 md:flex-row md:items-center">
-      <p class="font-heading text-5xl leading-none font-extrabold whitespace-nowrap sm:text-6xl">{site.gap.value}</p>
+  <a href={site.gap.href} class="group mt-16 block bg-accent-soft sm:mt-24">
+    <div class="mx-auto flex max-w-6xl flex-col gap-x-12 gap-y-2 px-5 py-9 sm:py-11 md:flex-row md:items-center">
+      <p class="font-heading text-5xl text-accent leading-none font-extrabold whitespace-nowrap sm:text-6xl">{site.gap.value}</p>
       <p class="max-w-xl sm:text-lg">
         {site.gap.text}{" "}
-        <span class="font-bold underline underline-offset-4 group-hover:no-underline">Příběh závodu</span>
+        <span class="font-bold text-accent underline underline-offset-4 group-hover:no-underline">Příběh závodu</span>
       </p>
     </div>
   </a>
