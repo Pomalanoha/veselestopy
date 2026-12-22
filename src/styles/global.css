@@ -16,6 +16,8 @@
   --color-muted: #71717a; /* sekundární text */
   --color-surface: #f4f4f5; /* světlé pozadí sekcí */
   --color-line: #e4e4e7; /* linky / okraje */
+  --color-accent: #2563eb; /* kvalitní tréninky a AI rozbor */
+  --color-accent-soft: #eff4ff;
   --color-dark: #09090b; /* patička */
 }
 

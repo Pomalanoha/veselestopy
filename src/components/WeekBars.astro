@@ -1,0 +1,29 @@
+---
+import { kinds, type Week } from "../utils/denik";
+interface Props {
+  days: Week["data"]["days"];
+}
+const { days } = Astro.props;
+const hard = (k: string) => k === "kvalita" || k === "zavod";
+---
+
+<figure>
+  <div
+    class="flex h-36 items-end gap-2"
+    role="img"
+    aria-label={`Náročnost dnů: ${days.map((d) => `${d.day} ${kinds[d.kind].label}`).join(", ")}`}
+  >
+    {
+      days.map((d) => (
+        <div
+          class={`flex-1 rounded-lg ${hard(d.kind) ? "bg-accent" : d.kind === "volno" ? "bg-line" : "bg-zinc-400"}`}
+          style={`height: ${kinds[d.kind].level}%`}
+        />
+      ))
+    }
+  </div>
+  <div class="mt-2 flex gap-2 text-center text-xs font-semibold text-muted" aria-hidden="true">
+    {days.map((d) => <span class="flex-1">{d.day}</span>)}
+  </div>
+  <figcaption class="mt-2 text-xs text-muted">Náročnost podle druhu tréninku</figcaption>
+</figure>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DenikTabs from "../components/DenikTabs.astro";
 import { parseICS, type CalEvent } from "../utils/ics";
 
 // iCal adresa Google Kalendáře – nastav přes proměnnou GCAL_ICS_URL
@@ -35,6 +36,8 @@ if (url) {
         </p>
       )
     }
+
+    <div class="mt-6 text-center"><DenikTabs active="kalendar" /></div>
 
     <div id="cal" class="mt-8" data-has-events={events.length > 0 ? "1" : "0"}></div>
   </section>

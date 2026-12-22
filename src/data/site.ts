@@ -6,13 +6,15 @@ export const site = {
     "Sdílím svoji cestu k maratonu pod 3 hodiny. Najdete tu běžecké tipy, recenze vybavení a inspiraci pro radost z pohybu.",
   quote:
     "Běh není jen o rychlosti nebo vzdálenosti; je to cesta k vnitřní svobodě a poznání sebe sama.",
+  nextRace: "Příští zastávka: půlmaraton v Berlíně, duben 2027",
   portrait: "/images/clanky/OaSKJuvYwZZjLvF5ngM3drefqk.png",
 };
 
 export const nav = [
   { label: "Úvod", href: "/" },
-  { label: "Kalendář", href: "/kalendar" },
-  { label: "Kategorie", href: "/kategorie" },
+  { label: "Deník", href: "/denik" },
+  { label: "Články", href: "/clanky" },
+  { label: "AI trenér", href: "/ai-trener" },
   { label: "O mně", href: "/o-mne" },
 ];
 
@@ -25,9 +27,11 @@ export const socials = [
 
 export const partners = [
   {
-    name: "Mizuno",
-    href: "https://emea.mizuno.com/eu/cs-cz/home/",
-    logo: "/images/partners/mizuno.png",
+    name: "Salomon",
+    href: "https://www.salomon.com/",
+    // až bude oficiální logo, ulož ho do public/images/partners/ a doplň cestu;
+    // do té doby se zobrazí název
+    logo: "",
   },
   {
     name: "Neversecond",

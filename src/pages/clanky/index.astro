@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import CategoryFilter from "../../components/CategoryFilter.astro";
+
+const articles = (await getCollection("clanky", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Články">
+  <section class="mx-auto max-w-4xl px-5 pt-10">
+    <h1 class="text-3xl font-extrabold sm:text-4xl">Články</h1>
+    <div class="mt-6"><CategoryFilter /></div>
+    <div class="mt-10 space-y-12">
+      {articles.map((a) => <ArticleCard article={a} />)}
+    </div>
+  </section>
+</BaseLayout>

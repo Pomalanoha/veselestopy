@@ -1,0 +1,25 @@
+---
+import { categories } from "../data/categories";
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+const items = [
+  { label: "Vše", href: "/clanky", slug: undefined },
+  ...categories.map((c) => ({ label: c.label, href: `/kategorie/${c.slug}`, slug: c.slug })),
+];
+---
+
+<nav aria-label="Kategorie článků" class="flex flex-wrap gap-2 text-sm font-bold">
+  {
+    items.map((i) => (
+      <a
+        href={i.href}
+        aria-current={i.slug === active ? "page" : undefined}
+        class={`rounded-full px-4 py-2.5 transition ${i.slug === active ? "bg-ink text-white" : "bg-surface text-ink hover:bg-line"}`}
+      >
+        {i.label}
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WeekCard from "../../components/WeekCard.astro";
+import { getWeeks } from "../../utils/denik";
+
+export async function getStaticPaths() {
+  const weeks = await getWeeks();
+  return weeks.map((week) => ({ params: { id: week.id }, props: { week } }));
+}
+const { week } = Astro.props;
+---
+
+<BaseLayout title={`Týden ${week.data.week}: ${week.data.title}`} description={week.data.ai}>
+  <div class="mx-auto max-w-6xl px-5 pt-10">
+    <WeekCard week={week} heading="h1" />
+    <a
+      href="/denik"
+      class="mt-8 inline-flex items-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface"
+    >
+      Zpět do deníku
+    </a>
+  </div>
+</BaseLayout>

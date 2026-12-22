@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WeekBars from "../components/WeekBars.astro";
+import { getWeeks } from "../utils/denik";
+
+const [latest] = await getWeeks();
+const steps = [
+  ["Vyběhnu", "Hodinky uloží tempo, tep a jednotlivé úseky."],
+  ["Čip běh rozebere", "Porovná ho s plánem i s tím, co je pro mě běžné."],
+  ["Přidám svůj pocit", "Čísla neřeknou, jestli mě to bavilo."],
+  ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
+];
+const does = [
+  ["Příprava tréninků", "Skládá plán podle cíle a mých vlastních tempových zón."],
+  ["Hodnocení", "Projde odběhnutý trénink a řekne, co vyšlo a co příště jinak."],
+  ["Odpovědi na otázky", "Když mám těžké nohy nebo málo času, poradím se s ním."],
+];
+const doesNot = [
+  ["Poslední slovo", "Změny plánu i zápisy v deníku schvaluju já."],
+  ["Zdraví", "To řeším s lékařem. Na web zdravotní údaje nedávám."],
+  ["Články", "Píšu je sám. Rozbor od AI je v deníku vždy označený."],
+];
+---
+
+<BaseLayout
+  title="AI trenér Čip"
+  description="AI trenér, kterého jsem postavil nad vlastními tréninkovými daty z let 2025–2026."
+>
+  <section class="bg-surface">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2">
+      <div>
+        <h1 class="text-3xl leading-tight font-extrabold sm:text-5xl">Čip, můj AI trenér</h1>
+        <p class="mt-4 text-lg">
+          Postavil jsem ho nad vlastními tréninkovými daty z let 2025–2026. Připravuje mi tréninky,
+          hodnotí je a pomáhá mi na cestě k maratonu pod 3 hodiny.
+        </p>
+      </div>
+      <div class="space-y-3">
+        <p class="ml-auto w-fit max-w-[85%] rounded-2xl bg-ink px-5 py-3.5 text-white">
+          Dneska mám těžké nohy. Co s tím?
+        </p>
+        <p class="w-fit max-w-[90%] rounded-2xl bg-white px-5 py-4">
+          Intervaly dnes vynecháme. Dej si 40 minut volně a kvalitu přesuneme na čtvrtek, když budou
+          nohy lepší.
+        </p>
+        <p class="text-sm text-muted">Ukázka rozhovoru</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-5">
+    <section class="pt-14">
+      <h2 class="text-2xl sm:text-3xl">Jak spolu trénujeme</h2>
+      <ol class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map(([t, b]) => (
+            <li class="rounded-3xl border border-line p-6">
+              <h3 class="text-lg">{t}</h3>
+              <p class="mt-2 text-muted">{b}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="pt-14">
+      <h2 class="text-2xl sm:text-3xl">Z čeho vychází</h2>
+      <p class="mt-4 max-w-2xl text-lg">
+        Z mých 367 běhů od ledna 2025 do prosince 2026 vznikl osobní profil: prahové tempo, tempové
+        zóny a to, co je pro mě běžné. Podle něj se počítají tempa v plánu. Rozhovor vede obecný
+        jazykový model Gemini, který k tomu dostane můj profil, plán a poslední tréninky.
+      </p>
+    </section>
+
+    <section class="grid gap-12 pt-14 md:grid-cols-2">
+      {
+        [
+          ["Co má na starosti", does],
+          ["Co mu nenechávám", doesNot],
+        ].map(([title, items]) => (
+          <div>
+            <h2 class="text-2xl">{title}</h2>
+            <ul class="mt-4">
+              {(items as string[][]).map(([t, b]) => (
+                <li class="border-t border-line py-4">
+                  <h3 class="text-lg">{t}</h3>
+                  <p class="mt-1 text-muted">{b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    {
+      latest && (
+        <section class="mt-14 grid items-center gap-8 rounded-3xl border border-line p-6 sm:p-8 md:grid-cols-2">
+          <div>
+            <h2 class="text-2xl">Podívejte se do deníku</h2>
+            <p class="mt-2 text-muted">U každého týdne najdete rozbor od AI i moji poznámku.</p>
+            <a
+              href="/denik"
+              class="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-body"
+            >
+              Otevřít deník
+            </a>
+          </div>
+          <WeekBars days={latest.data.days} />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

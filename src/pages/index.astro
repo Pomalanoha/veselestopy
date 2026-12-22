@@ -4,6 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import Sidebar from "../components/Sidebar.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import WeekBars from "../components/WeekBars.astro";
+import WeekStats from "../components/WeekStats.astro";
+import { formatRange, getWeeks } from "../utils/denik";
 import { site } from "../data/site";
 
 const all = (await getCollection("clanky", ({ data }) => !data.draft)).sort(
@@ -11,35 +14,47 @@ const all = (await getCollection("clanky", ({ data }) => !data.draft)).sort(
 );
 // hlavní článek: nejnovější ze "zaškrtnutých"; jinak nejnovější celkově
 const featured = all.find((a) => a.data.featured) ?? all[0];
+const [week] = await getWeeks();
 const rest = all.filter((a) => a.id !== featured?.id);
 ---
 
 <BaseLayout>
   <!-- Hero – přes celou šířku -->
-  <section class="relative overflow-hidden bg-surface">
-    <span class="absolute top-12 left-[15%] h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
-    <span class="absolute top-28 right-[18%] h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
-    <span class="absolute bottom-16 left-[28%] h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
-    <span class="absolute right-[30%] bottom-24 h-1 w-1 rounded-full bg-zinc-300"></span>
-    <span class="absolute top-1/2 left-[8%] h-1 w-1 rounded-full bg-zinc-300"></span>
-    <span class="absolute top-20 right-[40%] h-1 w-1 rounded-full bg-zinc-300"></span>
-
-    <div class="mx-auto max-w-6xl px-5 py-16 text-center">
-      <img
-        src={site.portrait}
-        alt={site.author}
-        class="mx-auto h-24 w-24 object-contain"
-      />
-      <h1 class="mx-auto mt-5 max-w-md font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-        {site.tagline}
-      </h1>
-      <div class="mt-6 flex justify-center">
-        <SocialLinks />
+  <section class="bg-surface">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-5 px-5 py-10">
+      <img src={site.portrait} alt={site.author} class="h-24 w-24 object-contain sm:h-28 sm:w-28" />
+      <div class="min-w-0 flex-1 basis-72">
+        <h1 class="text-2xl leading-tight font-extrabold text-balance sm:text-4xl">{site.tagline}</h1>
+        <p class="mt-2 text-muted">{site.nextRace}</p>
       </div>
+      <SocialLinks />
     </div>
   </section>
 
   <div class="mx-auto max-w-6xl px-5">
+    <!-- Poslední týden z deníku -->
+    {
+      week && (
+        <section class="mt-12 grid items-center gap-8 rounded-3xl border border-line p-6 sm:p-8 md:grid-cols-2">
+          <div>
+            <h2 class="text-2xl">Poslední týden v deníku</h2>
+            <p class="mt-1 text-sm text-muted">{formatRange(week.data.start, week.data.end)}</p>
+            <div class="mt-5"><WeekStats week={week} /></div>
+            <p class="mt-5">
+              <strong class="text-accent">AI rozbor:</strong> {week.data.ai}
+            </p>
+            <a
+              href="/denik"
+              class="mt-5 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-body"
+            >
+              Otevřít deník
+            </a>
+          </div>
+          <WeekBars days={week.data.days} />
+        </section>
+      )
+    }
+
     <!-- Nový (hlavní) článek -->
     {
       featured && (
