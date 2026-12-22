@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import CategoryFilter from "../components/CategoryFilter.astro";
+import RouteMap from "../components/RouteMap.astro";
 import WeekBars from "../components/WeekBars.astro";
 import WeekStats from "../components/WeekStats.astro";
 import { formatRange, getWeeks } from "../utils/denik";
@@ -93,11 +94,11 @@ const rest = all.filter((a) => a.id !== featured?.id);
   }
 
   <!-- AI trenér -->
-  <section class="mt-16 overflow-hidden bg-ink text-white sm:mt-24">
+  <section class="mt-16 overflow-hidden bg-accent text-white sm:mt-24">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-5">
       <div class="lg:col-span-2">
         <h2 class="text-3xl leading-tight text-white sm:text-5xl">Trénuju s vlastním AI trenérem</h2>
-        <p class="mt-4 text-lg text-zinc-300">Jmenuje se Čip a postavil jsem ho nad svými daty.</p>
+        <p class="mt-4 text-lg text-blue-50">Jmenuje se Čip a postavil jsem ho nad svými daty.</p>
         <a
           href="/ai-trener"
           class="mt-7 inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-line"
@@ -105,17 +106,7 @@ const rest = all.filter((a) => a.id !== featured?.id);
           Jak funguje
         </a>
       </div>
-      <picture class="lg:col-span-3">
-        <source media="(max-width: 639px)" srcset="/images/trener/cesta-do-berlina-mobil.webp" width="538" height="322" />
-        <img
-          src="/images/trener/cesta-do-berlina.webp"
-          alt="Aplikace: fáze přípravy vyznačené na trati berlínského půlmaratonu"
-          width="1190"
-          height="452"
-          loading="lazy"
-          class="w-full rounded-2xl"
-        />
-      </picture>
+      <RouteMap class="w-full lg:col-span-3" />
     </div>
   </section>
 

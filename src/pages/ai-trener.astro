@@ -1,14 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import TrackLines from "../components/TrackLines.astro";
 import WeekBars from "../components/WeekBars.astro";
 import { getWeeks } from "../utils/denik";
 
 const [latest] = await getWeeks();
 const steps = [
   ["Vyběhnu", "Hodinky uloží tempo, tep a jednotlivé úseky."],
-  ["Čip běh rozebere", "Porovná ho s plánem i s tím, co je pro mě běžné."],
+  ["Přijde rozbor", "Aplikace běh porovná s plánem i s tím, co je pro mě běžné."],
   ["Přidám svůj pocit", "Čísla neřeknou, jestli mě to bavilo."],
   ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
+];
+// Tři části aplikace, popis podle návodu k trenérovi
+const team = [
+  ["TempoMat", "Drží celý plán v kalendáři a tempa počítá podle mých zón. Do hodinek jde po mém potvrzení vždy jen nejbližší dva týdny, aby se dala tempa průběžně upravit. Je to čistý výpočet, žádná AI."],
+  ["Dr. Laktát", "Rozebírá odběhnuté tréninky. Sleduje, jak se mi během běhu mění tep a jak rychle se v pauzách zotavím. Taky jen počítá."],
+  ["Čip", "Odpovídá na otázky, vysvětluje, co čísla znamenají, a navrhuje úpravy plánu. Z celé trojice je jediný, kdo používá AI."],
 ];
 // Zásady, podle kterých je Čip nastavený. Bez přesných prahů a zdravotních údajů.
 const ruleGroups = [
@@ -55,37 +62,38 @@ const doesNot = [
   title="AI trenér Čip"
   description="AI trenér, kterého jsem postavil nad vlastními tréninkovými daty z let 2025–2026."
 >
-  <section class="bg-ink text-white">
+  <section class="relative isolate overflow-hidden bg-accent text-white">
+    <TrackLines />
     <div class="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
       <h1 class="text-5xl leading-none font-extrabold text-white sm:text-7xl lg:text-8xl">Čip, můj AI trenér</h1>
       <div class="mt-8 grid items-end gap-8 md:grid-cols-2">
-        <p class="text-lg text-zinc-300 sm:text-xl">
+        <p class="text-lg text-blue-50 sm:text-xl">
           Postavil jsem ho nad vlastními tréninkovými daty z let 2025–2026. Připravuje mi tréninky,
           hodnotí je a pomáhá mi na cestě k maratonu pod 3 hodiny.
         </p>
         <div class="space-y-3">
-          <p class="ml-auto w-fit max-w-[85%] rounded-3xl bg-accent px-5 py-3.5 text-white">
+          <p class="ml-auto w-fit max-w-[85%] rounded-3xl bg-blue-950 px-5 py-3.5 text-white">
             Dneska mám těžké nohy. Co s tím?
           </p>
           <p class="w-fit max-w-[90%] rounded-3xl bg-white px-5 py-3.5 text-ink">
             Intervaly dnes vynecháme. Dej si 40 minut volně a kvalitu přesuneme na čtvrtek, když
             budou nohy lepší.
           </p>
-          <p class="text-sm text-zinc-400">Ukázka rozhovoru</p>
+          <p class="text-sm text-blue-100">Ukázka rozhovoru</p>
         </div>
       </div>
     </div>
     <!-- snímek přesahuje z tmavého pruhu do bílé -->
-    <div class="mt-12 bg-linear-to-b from-ink from-50% to-white to-50%">
+    <div class="mt-12 bg-linear-to-b from-transparent from-50% to-white to-50%">
       <figure class="mx-auto max-w-6xl px-5">
         <picture>
-          <source media="(max-width: 639px)" srcset="/images/trener/cesta-do-berlina-mobil.webp" width="538" height="322" />
+          <source media="(max-width: 639px)" srcset="/images/trener/cesta-do-berlina-mobil.webp" width="1076" height="644" />
           <img
             src="/images/trener/cesta-do-berlina.webp"
             alt="Aplikace: fáze přípravy vyznačené na trati berlínského půlmaratonu"
-            width="1190"
-            height="452"
-            class="w-full rounded-2xl shadow-xl"
+            width="2405"
+            height="929"
+            class="w-full max-sm:rounded-2xl"
           />
         </picture>
       </figure>
@@ -106,18 +114,32 @@ const doesNot = [
         }
       </ol>
       <figure class="mt-10">
-        <div class="overflow-x-auto rounded-2xl border border-line">
+        <div class="overflow-x-auto">
           <img
             src="/images/trener/rozbor-useku.webp"
             alt="Aplikace: tabulka úseků tréninku 4 × 2 km s časy a tempy"
-            width="1190"
-            height="500"
+            width="2405"
+            height="1029"
             loading="lazy"
             class="w-full min-w-[640px]"
           />
         </div>
         <figcaption class="mt-3 text-muted">Úseky tréninku 4 × 2 km tak, jak je vidím v aplikaci.</figcaption>
       </figure>
+    </section>
+
+    <section class="pt-16 sm:pt-24">
+      <h2 class="text-3xl sm:text-4xl">Kdo je kdo v aplikaci</h2>
+      <ul class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-3">
+        {
+          team.map(([t, b]) => (
+            <li class="border-t-4 border-accent pt-5">
+              <h3 class="text-2xl">{t}</h3>
+              <p class="mt-2">{b}</p>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="grid items-center gap-10 pt-16 sm:pt-24 md:grid-cols-2 md:gap-16">
@@ -137,10 +159,10 @@ const doesNot = [
         <img
           src="/images/trener/chat-cip.webp"
           alt="Aplikace: chat s Čipem, text zpráv je rozmazaný"
-          width="577"
-          height="759"
+          width="1238"
+          height="1745"
           loading="lazy"
-          class="w-full rounded-3xl border border-line shadow-xl"
+          class="w-full drop-shadow-xl"
         />
         <figcaption class="mt-3 text-center text-sm text-muted">Text zpráv je schválně rozmazaný.</figcaption>
       </figure>
@@ -185,8 +207,8 @@ const doesNot = [
         <img
           src="/images/trener/nemuzu-ven.webp"
           alt="Aplikace: náhrada za trénink venku, běžecký pás, kolo nebo síla"
-          width="596"
-          height="486"
+          width="1230"
+          height="990"
           loading="lazy"
           class="w-full rounded-2xl"
         />

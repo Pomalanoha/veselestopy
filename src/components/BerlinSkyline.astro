@@ -1,0 +1,38 @@
+---
+// Silueta Berlína, která přechází do modré patičky.
+const columns = [0, 1, 2, 3, 4, 5];
+---
+
+<svg
+  class="block h-28 w-full text-accent sm:h-40"
+  viewBox="0 0 1440 160"
+  preserveAspectRatio="xMidYMax slice"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <!-- domy v pozadí -->
+  <path
+    opacity="0.25"
+    d="M0 160V112h60V92h70v26h50V84h64v34h70V98h56v24h90V90h60v30h84V96h70v22h70V86h64v36h80V100h70v18h60V88h76v32h70V98h60v24h70V94h66v66z"
+  ></path>
+  <!-- Oberbaumbrücke -->
+  <path d="M40 160v-34h250v34h-24a17 17 0 0 0-34 0h-16a17 17 0 0 0-34 0h-34a17 17 0 0 0-34 0H98a17 17 0 0 0-34 0z"></path>
+  <path d="M122 130V78h-3v-6h4l12-34 12 34h4v6h-3v52zM182 130V78h-3v-6h4l12-34 12 34h4v6h-3v52z"></path>
+  <!-- Vítězný sloup -->
+  <path d="M352 160v-12h8v-14h40v14h8v12zM373 134V56h14v78zM369 56v-6h22v6z"></path>
+  <path d="M378 50l-2-16-14-10 16 3a4 4 0 1 1 5 0l13-6-10 13-1 16z"></path>
+  <!-- Braniborská brána -->
+  <path d="M500 160v-6h220v6zM508 92h204v-8H508zM520 84V68h180v16zM560 68v-8h100v8z"></path>
+  {columns.map((i) => <path d={`M${514 + i * 35.6} 154V92h14v62z`} />)}
+  <path d="M588 60V48h26v12zM594 48l3-14h6l3 14zM616 60l3-15 8-6 3 5-5 3v13h-3v-8h-3v8zM632 60l3-15 8-6 3 5-5 3v13h-3v-8h-3v8zM601 34V22h2v12z"></path>
+  <!-- Televizní věž -->
+  <path d="M806 160l7-92h6l7 92z"></path>
+  <circle cx="816" cy="58" r="14"></circle>
+  <path d="M811 46l2-14h6l2 14zM814.6 32L816 2l1.4 30z"></path>
+  <!-- Berlínský dóm -->
+  <path d="M900 160v-46h200v46zM958 114V98h84v16zM962 98c0-30 16-44 38-44s38 14 38 44zM994 54V44h12v10zM999 44V26h2v18zM995 33v-2h10v2z"></path>
+  <path d="M908 114V98h28v16zM909 98c0-14 6-20 13-20s13 6 13 20zM921 78V66h2v12zM1064 114V98h28v16zM1065 98c0-14 6-20 13-20s13 6 13 20zM1077 78V66h2v12z"></path>
+  <!-- Říšský sněm -->
+  <path d="M1170 160v-50h26v-8h24v8h42V98l38-14 38 14v12h42v-8h24v8h26v50z"></path>
+  <path d="M1276 88c0-22 10-34 24-34s24 12 24 34z"></path>
+</svg>

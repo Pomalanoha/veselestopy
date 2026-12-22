@@ -1,0 +1,72 @@
+---
+// Vlastní kreslená mapka: cesta od maratonu v Budapešti přes Berlín k času pod 3 hodiny.
+// Až se cíl nebo závody změní, uprav popisky a místo, kde stojí běžec.
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const done = "M14 420C80 420 150 400 150 330S60 250 80 180S230 80 320 150";
+const ahead = "M320 150C390 205 320 290 370 350S510 410 540 330S470 210 530 150S655 130 660 62";
+const pillars = [0, 1, 2, 3, 4, 5];
+const arches = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+
+<svg
+  class={cls}
+  viewBox="0 0 720 480"
+  role="img"
+  aria-label="Mapka cesty: Budapešť 3:01:29, teď trénink s Čipem, půlmaraton v Berlíně 2027, cíl maraton pod 3 hodiny"
+  fill="none"
+  stroke-linecap="round"
+>
+  <!-- řeka -->
+  <path d="M16 92C120 20 200 60 270 40S420 10 440 200S420 470 560 440S660 446 704 436" stroke="#1d4ed8" stroke-width="26"></path>
+
+  <!-- trať: hotová část bílá, zbytek světle modrý -->
+  <path d={ahead} stroke="#93b4fb" stroke-width="22"></path>
+  <path d={done} stroke="#fff" stroke-width="22"></path>
+  <path d={ahead} stroke="#fff" stroke-width="2.5" stroke-dasharray="9 11"></path>
+  <path d={done} stroke="#2563eb" stroke-width="2.5" stroke-dasharray="9 11"></path>
+
+  <g fill="#fff">
+    <!-- budapešťský parlament -->
+    <path d="M172 268v-26h126v26zM222 242v-14h26v14zM222 228c0-14 6-20 13-24 7 4 13 10 13 24zM233.5 206v-18h3v18zM196 242v-20l4-14 4 14v20zM266 242v-20l4-14 4 14v20zM174 242v-10l4-10 4 10v10zM288 242v-10l4-10 4 10v10z"></path>
+    <!-- Braniborská brána a televizní věž -->
+    <path d="M578 318h92v-6h-92zM582 268h84v-7h-84zM588 261v-9h72v9zM610 252v-7h28v7zM617 245l3-10h8l3 10z"></path>
+    {pillars.map((i) => <path d={`M${584 + i * 14.8} 313v-46h6v46z`} />)}
+    <path d="M684 318l4-58h4l4 58zM688.500 246l1.500-32 1.500 32z"></path>
+    <circle cx="690" cy="252" r="9"></circle>
+  </g>
+  <g fill="#2563eb">
+    {arches.map((i) => <path d={`M${180 + i * 14.6} 268v-10a4 4 0 0 1 8 0v10z`} />)}
+  </g>
+
+  <!-- cílová brána -->
+  <g>
+    <path d="M630 74V26h60v48" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path>
+    <path d="M630 24h60v16h-60z" fill="#ff7a59"></path>
+    <path d="M636 32h48" stroke="#fff" stroke-width="3" stroke-dasharray="1 7"></path>
+  </g>
+
+  <!-- zastávky -->
+  <g fill="#fff" stroke="#1e3a8a" stroke-width="5">
+    <circle cx="150" cy="330" r="11"></circle>
+    <circle cx="540" cy="330" r="11"></circle>
+  </g>
+
+  <!-- kde jsem teď -->
+  <circle cx="320" cy="150" r="29" fill="#ff7a59" stroke="#fff" stroke-width="5"></circle>
+  <g transform="translate(320 150)" stroke="#fff" stroke-width="4.500" stroke-linejoin="round">
+    <circle cx="5" cy="-14" r="4" fill="#fff" stroke="none"></circle>
+    <path d="M2-7L-3 3l7 5-2 9M-3 3l-4 7-7 1M2-7l-8 2-3 6M2-7l5 6 6-1"></path>
+  </g>
+
+  <g class="font-heading" fill="#fff" font-size="25" font-weight="800" text-anchor="middle">
+    <text x="236" y="303">Budapešť</text>
+    <text x="236" y="332">3:01:29</text>
+    <text x="376" y="110">Teď jsem tady</text>
+    <text x="636" y="354">Berlín</text>
+    <text x="636" y="381" font-size="20">půlmaraton 2027</text>
+    <text x="608" y="58" text-anchor="end">Cíl pod 3:00</text>
+  </g>
+</svg>
