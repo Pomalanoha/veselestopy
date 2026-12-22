@@ -12,11 +12,6 @@ const trees = [
 // okraj dráhy; další čáry jsou stejná křivka posunutá níž (blíž k nám jsou širší)
 const edge = "C300 336 520 322 760 292S1080 258 1200 262s170 2 260-8";
 const lanes = [6, 22, 42, 66];
-const numbers = [
-  [1, 1016, 283, 13],
-  [2, 1004, 303, 16],
-  [3, 990, 329, 19],
-];
 ---
 
 <svg
@@ -40,9 +35,6 @@ const numbers = [
   {lanes.map((y, i) => (
     <path transform={`translate(0 ${y})`} d={`M0 360${edge}`} stroke="#fff" stroke-width={2 + i * 0.5} />
   ))}
-  <g fill="#fff" class="font-heading" font-weight="800" text-anchor="middle">
-    {numbers.map(([n, x, y, size]) => <text x={x} y={y} font-size={size}>{n}</text>)}
-  </g>
   <!-- běžec -->
   <g transform="translate(1158 236) scale(2.300)" stroke="#172554" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="5" cy="-14" r="4.200" fill="#172554" stroke="none"></circle>
