@@ -1,0 +1,39 @@
+---
+// Krajina na úvodu: kopce jako v logu, východ slunce a běžec na hřebeni.
+// Rodič musí mít třídy "relative isolate overflow-hidden bg-accent".
+const trees = [
+  [905, 268, 1],
+  [935, 262, 1.35],
+  [968, 262, 0.9],
+  [1352, 252, 1.2],
+  [1384, 258, 1.6],
+  [1418, 262, 1.1],
+];
+---
+
+<svg
+  class="absolute inset-x-0 bottom-0 -z-10 h-52 w-full lg:h-full"
+  viewBox="0 0 1440 360"
+  preserveAspectRatio="xMaxYMax slice"
+  fill="none"
+  aria-hidden="true"
+>
+  <circle cx="1290" cy="186" r="44" fill="#ff7a59"></circle>
+  <!-- hory v pozadí -->
+  <path d="M420 360L700 250 790 278 960 160 1040 214 1120 176 1230 236 1330 190 1440 240V360z" fill="#4b80f3"></path>
+  <path d="M960 160l-38 27 22 4 14-10 18 12 18-10zM1120 176l-26 14 17 5 11-7 14 9 14-5z" fill="#fff"></path>
+  <!-- střední hřeben -->
+  <path d="M0 340C240 300 420 330 640 290S960 220 1130 250s220-10 310-24V360H0z" fill="#1d4ed8"></path>
+  <!-- přední hřeben -->
+  <path d="M0 360C300 330 520 318 760 288S1080 256 1200 262s160 4 240-6V360z" fill="#1e3a8a"></path>
+  {trees.map(([x, y, s]) => (
+    <path transform={`translate(${x} ${y}) scale(${s})`} d="M-2 6v-8h-11L-3-15h-6L0-32 9-15H3L13-2H2v8z" fill="#1e3a8a" />
+  ))}
+  <!-- cesta -->
+  <path d="M1010 360C1060 330 1210 330 1180 300S1110 280 1150 263" stroke="#fff" stroke-opacity="0.9" stroke-width="5" stroke-dasharray="12 11"></path>
+  <!-- běžec -->
+  <g transform="translate(1158 221) scale(2.300)" stroke="#fff" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="5" cy="-14" r="4.200" fill="#fff" stroke="none"></circle>
+    <path d="M2-7L-3 3l7 5-2 9M-3 3l-4 7-7 1M2-7l-8 2-3 6M2-7l5 6 6-1"></path>
+  </g>
+</svg>

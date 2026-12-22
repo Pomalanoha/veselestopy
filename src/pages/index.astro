@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import CategoryFilter from "../components/CategoryFilter.astro";
+import HillsScene from "../components/HillsScene.astro";
 import RouteMap from "../components/RouteMap.astro";
 import WeekBars from "../components/WeekBars.astro";
 import WeekStats from "../components/WeekStats.astro";
@@ -19,51 +20,24 @@ const rest = all.filter((a) => a.id !== featured?.id);
 ---
 
 <BaseLayout>
-  <!-- Úvodní fotka přes celou šířku -->
-  <section class="relative isolate flex min-h-[72vh] items-end overflow-hidden bg-dark text-white">
-    <img
-      src="/images/uvod-cesta.webp"
-      alt=""
-      width="1600"
-      height="950"
-      fetchpriority="high"
-      class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%]"
-    />
-    <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/45 to-black/5"></div>
-    <div class="mx-auto w-full max-w-6xl px-5 pt-40 pb-12 sm:pb-16">
-      <h1 class="max-w-4xl text-white">
-        <span class="block text-lg font-bold sm:text-xl">Můj běžecký deník</span>
-        <span class="mt-2 block text-5xl leading-[1.02] text-balance sm:text-7xl lg:text-8xl">
+  <!-- Nízký úvod s kreslenou krajinou -->
+  <section class="relative isolate overflow-hidden bg-accent text-white">
+    <HillsScene />
+    <div class="mx-auto max-w-6xl px-5 pt-9 pb-36 sm:pt-12 lg:pb-28">
+      <h1 class="max-w-xl text-white">
+        <span class="block text-lg font-bold">{site.author}, běžecký deník</span>
+        <span class="mt-2 block text-4xl leading-[1.05] text-balance sm:text-6xl">
           Cesta k maratonu pod 3 hodiny
         </span>
       </h1>
-      <p class="mt-5 text-lg text-zinc-200">{site.nextRace}</p>
-      <div class="mt-8 flex flex-wrap gap-3 text-sm font-bold">
-        <a href="/denik" class="rounded-full bg-white px-6 py-3.5 text-ink transition hover:bg-line">
-          Otevřít deník
-        </a>
-        <a href="/clanky" class="rounded-full border border-white/60 px-6 py-3.5 text-white transition hover:bg-white/15">
-          Číst články
-        </a>
-      </div>
+      <p class="mt-4 max-w-md text-blue-50 sm:text-lg">{site.nextRace}</p>
     </div>
   </section>
-
-  <!-- Kolik chybí k cíli -->
-  <a href={site.gap.href} class="group block bg-accent text-white">
-    <div class="mx-auto flex max-w-6xl flex-col gap-x-12 gap-y-3 px-5 py-10 sm:py-14 md:flex-row md:items-center">
-      <p class="font-heading text-6xl leading-none font-extrabold whitespace-nowrap sm:text-8xl">{site.gap.value}</p>
-      <p class="max-w-md text-lg sm:text-xl">
-        {site.gap.text}
-        <span class="mt-1 block font-bold underline underline-offset-4 group-hover:no-underline">Příběh závodu</span>
-      </p>
-    </div>
-  </a>
 
   <!-- Poslední týden z deníku -->
   {
     week && (
-      <section class="mx-auto grid max-w-6xl items-end gap-10 px-5 pt-16 sm:pt-24 md:grid-cols-2">
+      <section class="mx-auto grid max-w-6xl items-end gap-10 px-5 pt-10 sm:pt-14 md:grid-cols-2">
         <div>
           <h2 class="text-3xl sm:text-4xl">Poslední týden v deníku</h2>
           <p class="mt-2 text-muted">{formatRange(week.data.start, week.data.end)}</p>
@@ -82,6 +56,17 @@ const rest = all.filter((a) => a.id !== featured?.id);
       </section>
     )
   }
+
+  <!-- Kolik chybí k cíli -->
+  <a href={site.gap.href} class="group mt-16 block bg-accent text-white sm:mt-24">
+    <div class="mx-auto flex max-w-6xl flex-col gap-x-12 gap-y-2 px-5 py-7 sm:py-8 md:flex-row md:items-center">
+      <p class="font-heading text-5xl leading-none font-extrabold whitespace-nowrap sm:text-6xl">{site.gap.value}</p>
+      <p class="max-w-xl sm:text-lg">
+        {site.gap.text}{" "}
+        <span class="font-bold underline underline-offset-4 group-hover:no-underline">Příběh závodu</span>
+      </p>
+    </div>
+  </a>
 
   <!-- Nový (hlavní) článek -->
   {
