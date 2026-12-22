@@ -4,7 +4,8 @@ import TrackLines from "../components/TrackLines.astro";
 import WeekBars from "../components/WeekBars.astro";
 import { getWeeks } from "../utils/denik";
 
-const [latest] = await getWeeks();
+// ukázka grafu potřebuje týden, kdy se běhalo
+const latest = (await getWeeks()).find((w) => w.data.km > 0);
 const steps = [
   ["Vyběhnu", "Hodinky uloží tempo, tep a jednotlivé úseky."],
   ["Přijde rozbor", "Aplikace běh porovná s plánem i s tím, co je pro mě běžné."],

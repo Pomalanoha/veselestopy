@@ -12,13 +12,15 @@ for (const d of Astro.props.days) {
   if (!prev || kinds[d.kind].level > kinds[prev.kind].level) byDay.set(d.day, d);
 }
 const days = [...byDay.values()];
+// týden skoro bez tréninku: na mobilu nižší graf, ať nad ním není velké prázdno
+const quiet = days.every((d) => kinds[d.kind].level < 50);
 const { large = false } = Astro.props;
 const hard = (k: string) => k === "kvalita" || k === "zavod";
 ---
 
 <figure>
   <div
-    class={`flex items-end gap-2 ${large ? "h-52 sm:h-72 sm:gap-3" : "h-36"}`}
+    class={`flex items-end gap-2 ${large ? `${quiet ? "h-28" : "h-52"} sm:h-72 sm:gap-3` : "h-36"}`}
     role="img"
     aria-label={`Náročnost dnů: ${days.map((d) => `${d.day} ${kinds[d.kind].label}`).join(", ")}`}
   >

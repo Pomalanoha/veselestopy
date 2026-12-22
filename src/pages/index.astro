@@ -45,6 +45,7 @@ const rest = all.filter((a) => a.id !== featured?.id);
           <p class="mt-6 text-lg">
             <strong class="text-accent">AI rozbor:</strong> {week.data.ai}
           </p>
+          {week.data.sample && <p class="mt-2 text-sm text-muted">Ukázkový zápis pro testovací verzi.</p>}
           <a
             href="/denik"
             class="mt-6 inline-flex rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-body"

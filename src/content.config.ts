@@ -32,6 +32,8 @@ const denik = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date(),
     title: z.string(),
+    // nálepka u týdne, např. "Nemoc", "Zranění", "Odpočinek", "Dovolená"; vybírá ji vždy Jan
+    label: z.string().optional(),
     km: z.number(), // jen běh
     time: z.string(), // čas všech sportů dohromady
     tss: z.number().optional(),
