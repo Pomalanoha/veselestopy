@@ -32,15 +32,15 @@ const denik = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date(),
     title: z.string(),
-    km: z.number(),
-    time: z.string(),
+    km: z.number(), // jen běh
+    time: z.string(), // čas všech sportů dohromady
     tss: z.number().optional(),
     days: z.array(
       z.object({
         day: z.enum(["Po", "Út", "St", "Čt", "Pá", "So", "Ne"]),
         name: z.string(),
         detail: z.string().optional(),
-        kind: z.enum(["zavod", "kvalita", "dlouhy", "lehce", "sila", "volno"]),
+        kind: z.enum(["zavod", "kvalita", "dlouhy", "lehce", "sila", "jiny", "volno"]),
       }),
     ),
     // rozbor od AI a Janova vlastní poznámka

@@ -4,9 +4,10 @@ interface Props {
   week: Week;
 }
 const { data } = Astro.props.week;
+const mixed = data.days.some((d) => d.kind === "sila" || d.kind === "jiny");
 const items = [
   [formatKm(data.km), "naběháno"],
-  [data.time, "v pohybu"],
+  [data.time, mixed ? "všechny sporty celkem" : "v pohybu"],
   ...(data.tss ? [[String(data.tss), "zátěž (TSS)"]] : []),
 ];
 ---

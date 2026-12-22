@@ -9,6 +9,7 @@ export const kinds: Record<Kind, { label: string; level: number }> = {
   dlouhy: { label: "Dlouhý běh", level: 60 },
   lehce: { label: "Lehce", level: 35 },
   sila: { label: "Síla", level: 25 },
+  jiny: { label: "Jiný sport", level: 35 },
   volno: { label: "Volno", level: 3 },
 };
 
