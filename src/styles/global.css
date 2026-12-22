@@ -25,6 +25,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* iPhone a iPad: pod spodní lištou Safari prosvítá pozadí stránky, u patičky proto převezme její barvu
+   (třídu přidává skript v Footer.astro, nahoře tak zůstává bílá) */
+@supports (-webkit-touch-callout: none) {
+  html.at-footer {
+    background: #a9c3fb;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-body);

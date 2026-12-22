@@ -36,3 +36,18 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  // Viz html.at-footer v global.css. Bez posunutí stránky se nic nemění, aby modrá neprosvítala nahoře.
+  const footer = document.querySelector("footer");
+  if (footer && CSS.supports("-webkit-touch-callout", "none")) {
+    const update = () =>
+      document.documentElement.classList.toggle(
+        "at-footer",
+        window.scrollY > 0 && footer.getBoundingClientRect().top < window.innerHeight,
+      );
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+  }
+</script>
