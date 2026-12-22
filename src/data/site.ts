@@ -33,7 +33,7 @@ export const socials = [
 
 // width: šířka loga v % karty, nastavená tak, aby loga působila stejně velká
 // (široká nízká loga potřebují víc místa než vysoká); soubory bez prázdných okrajů
-// Jen partneři, kteří s použitím loga souhlasí. Salomon a Coros sem nepatří, jsou v `gear` jen slovem.
+// Jen partneři, kteří s použitím loga souhlasí. Salomon a Coros sem vrátit až po písemném souhlasu.
 export const partners = [
   {
     name: "Neversecond",
@@ -60,10 +60,6 @@ export const partners = [
     width: 64,
   },
 ];
-
-// Výbava pod logy: bez log a odkazů, aby nepůsobila jako partnerství
-export const gear =
-  "Běhám v botách Salomon a s hodinkami Coros. Je to výbava, kterou používám, ne partneři tohoto webu.";
 
 export const email = "vesely.naj@gmail.com";
 
