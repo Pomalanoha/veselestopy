@@ -42,7 +42,7 @@ export const partners = [
   },
   {
     name: "Neversecond",
-    href: "https://neversecond.com/",
+    href: "https://eu.never2.com/?country=CZ",
     logo: "/images/partners/neversecond.png",
     width: 76,
   },
