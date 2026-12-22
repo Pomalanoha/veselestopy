@@ -41,6 +41,12 @@ export const partners = [
     width: 70,
   },
   {
+    name: "Coros",
+    href: "https://coros.com/eu",
+    logo: "/images/partners/coros.png",
+    width: 72,
+  },
+  {
     name: "Neversecond",
     href: "https://eu.never2.com/?country=CZ",
     logo: "/images/partners/neversecond.png",
