@@ -27,6 +27,11 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // jen iPhone a iPad: stránka sahá i pod spodní lištu Safari, jinak tam zůstává jednobarevný pruh
+      if (window.CSS && CSS.supports("-webkit-touch-callout", "none"))
+        document.querySelector("meta[name=viewport]").content += ", viewport-fit=cover";
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -53,7 +58,7 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).href;
       )
     }
     <Header />
-    <main>
+    <main class="bg-white">
       <slot />
     </main>
     <Partners />

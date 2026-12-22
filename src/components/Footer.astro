@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
 
 <footer class="overflow-hidden bg-accent-soft">
   <BerlinTrack class="block h-32 w-full sm:h-[170px]" />
-  <div class="bg-[#a9c3fb] text-ink">
+  <div class="bg-[#a9c3fb] pb-[env(safe-area-inset-bottom)] text-ink">
     <div class="mx-auto max-w-6xl px-5 pt-2 pb-5">
       <div class="flex flex-col gap-x-8 gap-y-2 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Patička">
@@ -36,3 +36,18 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  // Viz html.at-footer v global.css (barva plochy pod lištou Safari). Bez posunutí stránky se nic nemění, aby modrá neprosvítala nahoře.
+  const footer = document.querySelector("footer");
+  if (footer && CSS.supports("-webkit-touch-callout", "none")) {
+    const update = () =>
+      document.documentElement.classList.toggle(
+        "at-footer",
+        window.scrollY > 0 && footer.getBoundingClientRect().top < window.innerHeight,
+      );
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+  }
+</script>
