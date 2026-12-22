@@ -1,25 +1,27 @@
 ---
-// Partneři na cílové bráně. Za bránou je krajina z úvodu, dráha vede pod ní do cíle.
+// Partneři na cílové bráně. Dráha vede bránou k Berlínu na obzoru; hned pod tím je patička.
+import BerlinShapes from "./BerlinShapes.astro";
 import { partners } from "../data/site";
 const vx = 720; // úběžník dráhy
-const horizon = 262;
+const horizon = 272;
 const bottom = 440;
 const half = 640; // polovina šířky dráhy dole
 const top = 84; // polovina šířky dráhy na obzoru
 const lines = [-1, -0.6, -0.2, 0.2, 0.6, 1];
 ---
 
-<section class="relative isolate mt-20 mb-14 overflow-hidden bg-accent-soft sm:mt-28 sm:mb-24" aria-labelledby="partneri">
+<section class="relative isolate mt-20 overflow-hidden bg-accent-soft sm:mt-28" aria-labelledby="partneri">
   <svg
     class="absolute inset-x-0 bottom-0 -z-10 h-72 w-full sm:h-[27.5rem]"
-    viewBox="0 0 1440 440"
+    viewBox="-560 0 2560 440"
     preserveAspectRatio="xMidYMax slice"
     fill="none"
     aria-hidden="true"
   >
-    <circle cx="1318" cy="196" r="38" fill="#ff7a59"></circle>
-    <path d="M0 262L130 206 250 240 400 176 520 236 640 190 740 232 850 196 960 238 1090 168 1210 232 1330 196 1440 236V280H0z" fill="#c3d5fd"></path>
-    <path d={`M0 ${horizon}H1440V${bottom}H0z`} fill="#dfe9fe"></path>
+    <!-- město se opakuje do stran, uprostřed jsou památky, dráha míří k Braniborské bráně -->
+    <path d="M-560 272V244h70V228h54v14h60V222h48v20h66V232h58v12h60V224h50v18h54V240h90V226h60v18h44V220h52v22h111V272zM1267 272V238h56V224h50v18h46V230h58v14h50V226h60v16h54V220h50v22h66V232h58v12h60V226h50v16h75V272z" fill="#d3e0fd"></path>
+    <g transform="translate(317 166.400) scale(0.660)" fill="#9dbbfa"><BerlinShapes /></g>
+    <path d={`M-560 ${horizon}H2000V${bottom}H-560z`} fill="#dfe9fe"></path>
     <path d={`M${vx - top} ${horizon}H${vx + top}L${vx + half} ${bottom}H${vx - half}z`} fill="#7ba3f8"></path>
     {lines.map((k) => (
       <path
@@ -45,8 +47,8 @@ const lines = [-1, -0.6, -0.2, 0.2, 0.6, 1];
       </ul>
     </div>
     <div class="flex justify-between" aria-hidden="true">
-      <span class="h-32 w-9 rounded-b-md bg-accent sm:h-48 sm:w-20 sm:rounded-b-xl"></span>
-      <span class="h-32 w-9 rounded-b-md bg-accent sm:h-48 sm:w-20 sm:rounded-b-xl"></span>
+      <span class="h-40 w-9 rounded-b-md bg-accent sm:h-60 sm:w-20 sm:rounded-b-xl"></span>
+      <span class="h-40 w-9 rounded-b-md bg-accent sm:h-60 sm:w-20 sm:rounded-b-xl"></span>
     </div>
   </div>
 </section>
