@@ -32,16 +32,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  color: var(--color-ink);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+/* ve vrstvě base, aby barvu nadpisu šlo přepsat třídou (text-white na tmavém pozadí) */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Sloupce týdne při načtení vyrostou */
+@media (prefers-reduced-motion: no-preference) {
+  .week-bar {
+    transform-origin: bottom;
+    animation: week-bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes week-bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
 }
 
 /* Obsah článku (renderovaný Markdown) */

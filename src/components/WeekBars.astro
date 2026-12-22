@@ -1,6 +1,8 @@
 ---
 import { kinds, type Week } from "../utils/denik";
 interface Props {
+  /** velký graf na barevném pozadí */
+  large?: boolean;
   days: Week["data"]["days"];
 }
 // víc tréninků v jednom dni → ukázat ten nejnáročnější
@@ -10,20 +12,21 @@ for (const d of Astro.props.days) {
   if (!prev || kinds[d.kind].level > kinds[prev.kind].level) byDay.set(d.day, d);
 }
 const days = [...byDay.values()];
+const { large = false } = Astro.props;
 const hard = (k: string) => k === "kvalita" || k === "zavod";
 ---
 
 <figure>
   <div
-    class="flex h-36 items-end gap-2"
+    class={`flex items-end gap-2 ${large ? "h-52 sm:h-72 sm:gap-3" : "h-36"}`}
     role="img"
     aria-label={`Náročnost dnů: ${days.map((d) => `${d.day} ${kinds[d.kind].label}`).join(", ")}`}
   >
     {
-      days.map((d) => (
+      days.map((d, i) => (
         <div
-          class={`flex-1 rounded-lg ${hard(d.kind) ? "bg-accent" : d.kind === "volno" ? "bg-line" : "bg-zinc-400"}`}
-          style={`height: ${kinds[d.kind].level}%`}
+          class={`week-bar flex-1 ${large ? "rounded-xl" : "rounded-lg"} ${hard(d.kind) ? "bg-accent" : d.kind === "volno" ? "bg-line" : "bg-zinc-400"}`}
+          style={`height: ${kinds[d.kind].level}%; animation-delay: ${i * 60}ms`}
         />
       ))
     }

@@ -7,14 +7,16 @@ import CategoryFilter from "../../components/CategoryFilter.astro";
 const articles = (await getCollection("clanky", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const [first, ...rest] = articles;
 ---
 
 <BaseLayout title="Články">
-  <section class="mx-auto max-w-4xl px-5 pt-10">
-    <h1 class="text-3xl font-extrabold sm:text-4xl">Články</h1>
+  <section class="mx-auto max-w-6xl px-5 pt-12">
+    <h1 class="text-4xl font-extrabold sm:text-6xl">Články</h1>
     <div class="mt-6"><CategoryFilter /></div>
-    <div class="mt-10 space-y-12">
-      {articles.map((a) => <ArticleCard article={a} />)}
+    {first && <div class="mt-10"><ArticleCard article={first} variant="featured" /></div>}
+    <div class="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map((a) => <ArticleCard article={a} variant="grid" />)}
     </div>
   </section>
 </BaseLayout>

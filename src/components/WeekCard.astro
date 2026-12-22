@@ -10,16 +10,17 @@ const { week, heading: H = "h2" } = Astro.props;
 const { data } = week;
 ---
 
-<section class="rounded-3xl border border-line p-5 sm:p-8">
-  <div class="flex flex-wrap items-start justify-between gap-6">
+<section>
+  <div class="grid items-end gap-10 rounded-3xl bg-surface p-6 sm:p-10 lg:grid-cols-2">
     <div>
-      <H class="text-2xl font-extrabold sm:text-3xl">Týden {data.week}: {data.title}</H>
-      <p class="mt-1 text-sm text-muted">{formatRange(data.start, data.end)}</p>
+      <p class="text-muted">{formatRange(data.start, data.end)}</p>
+      <H class="mt-1 text-3xl leading-tight font-extrabold text-balance sm:text-4xl">Týden {data.week}: {data.title}</H>
+      <div class="mt-8"><WeekStats week={week} large /></div>
     </div>
-    <WeekStats week={week} />
+    <WeekBars days={data.days} large />
   </div>
 
-  <div class="mt-8 grid gap-10 lg:grid-cols-5">
+  <div class="mt-10 grid gap-10 lg:grid-cols-5">
     <ul class="lg:col-span-3">
       {
         data.days.map((d) => (
@@ -46,16 +47,15 @@ const { data } = week;
     </ul>
 
     <div class="space-y-5 lg:col-span-2">
-      <WeekBars days={data.days} />
-      <div class="rounded-2xl bg-accent-soft p-5">
-        <h3 class="text-lg">AI rozbor</h3>
-        <p class="mt-2">{data.ai}</p>
-        {data.sample && <p class="mt-3 text-sm text-muted">Ukázkový text pro testovací verzi.</p>}
+      <div class="rounded-3xl bg-accent p-6 text-white">
+        <h3 class="text-xl text-white">AI rozbor</h3>
+        <p class="mt-2 text-lg">{data.ai}</p>
+        {data.sample && <p class="mt-3 text-sm text-blue-100">Ukázkový text pro testovací verzi.</p>}
       </div>
       {
         data.feeling && (
-          <div class="rounded-2xl bg-surface p-5">
-            <h3 class="text-lg">Jak jsem to cítil já</h3>
+          <div class="rounded-3xl bg-surface p-6">
+            <h3 class="text-xl">Jak jsem to cítil já</h3>
             <p class="mt-2">{data.feeling}</p>
           </div>
         )

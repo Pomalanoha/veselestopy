@@ -6,6 +6,12 @@ export const site = {
     "Sdílím svoji cestu k maratonu pod 3 hodiny. Najdete tu běžecké tipy, recenze vybavení a inspiraci pro radost z pohybu.",
   quote:
     "Běh není jen o rychlosti nebo vzdálenosti; je to cesta k vnitřní svobodě a poznání sebe sama.",
+  // nejbližší pokus o cíl, zdroj: článek o Budapešťském maratonu
+  gap: {
+    value: "89 sekund",
+    text: "mi chybělo v Budapešti. Doběhl jsem za 3:01:29 a hranici tří hodin honím dál.",
+    href: "/clanky/budapestsky-maraton-pribeh-osobaku-a-datove-preciznosti",
+  },
   nextRace: "Příští zastávka: půlmaraton v Berlíně, duben 2027",
   portrait: "/images/clanky/OaSKJuvYwZZjLvF5ngM3drefqk.png",
 };
