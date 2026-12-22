@@ -76,7 +76,7 @@ Vizuální editor (TinaCMS) se doplní v dalším kroku — pak půjde psát „
 ## Tréninkový deník
 
 Jeden soubor ve `src/content/denik/` je jeden týden (např. `2025-38.md`). Na webu se
-ukáže až s `approved: true`. `sample: true` označí text AI rozboru jako ukázkový.
+ukáže až s `approved: true`. `sample: true` označí ukázkový zápis, ten je vidět jen na testovací verzi.
 Popis polí je v `src/content.config.ts`.
 
 ## Testovací verze (UAT)

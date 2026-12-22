@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { isUat } from "./env";
 
 export type Week = CollectionEntry<"denik">;
 export type Kind = Week["data"]["days"][number]["kind"];
@@ -13,9 +14,9 @@ export const kinds: Record<Kind, { label: string; level: number }> = {
   volno: { label: "Volno", level: 3 },
 };
 
-/** Schválené týdny od nejnovějšího. */
+/** Schválené týdny od nejnovějšího. Ukázkové (sample) jen na testovací verzi. */
 export async function getWeeks(): Promise<Week[]> {
-  const weeks = await getCollection("denik", ({ data }) => data.approved);
+  const weeks = await getCollection("denik", ({ data }) => data.approved && (isUat || !data.sample));
   return weeks.sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf());
 }
 
