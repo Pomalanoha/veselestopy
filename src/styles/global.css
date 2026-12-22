@@ -64,7 +64,7 @@ body {
 .prose-article {
   --tw-prose-body: var(--color-body);
   --tw-prose-headings: var(--color-ink);
-  --tw-prose-links: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: transparent;
   --tw-prose-bullets: var(--color-muted);
@@ -72,12 +72,12 @@ body {
   --tw-prose-td-borders: var(--color-line);
 }
 
-/* Citace jako šedá "bublina" (jako na původním webu) */
+/* Citace jako světle modrá bublina */
 .prose-article blockquote {
   margin: 1.75rem 0;
   border: 0;
   border-radius: 1.25rem;
-  background: var(--color-surface);
+  background: var(--color-accent-soft);
   padding: 1.1rem 1.4rem;
   font-style: normal;
   font-weight: 400;
