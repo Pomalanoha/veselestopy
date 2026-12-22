@@ -1,10 +1,11 @@
 ---
+// Klidná řada log na všech stránkách kromě úvodu (tam je PartnersGate).
 import { partners } from "../data/site";
 ---
 
 <section class="mx-auto mt-20 max-w-6xl px-5 pb-14 sm:mt-28 sm:pb-20" aria-labelledby="partneri">
   <h2 id="partneri" class="text-2xl sm:text-3xl">Partneři</h2>
-  <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+  <ul class="mt-10 grid grid-cols-2 items-center gap-x-10 gap-y-12 md:grid-cols-4 md:gap-x-14">
     {
       partners.map((p) => (
         <li>
@@ -12,13 +13,9 @@ import { partners } from "../data/site";
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-28 items-center justify-center rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:border-accent hover:shadow-lg motion-reduce:hover:translate-y-0 sm:h-40"
+            class="flex justify-center transition hover:scale-105 motion-reduce:hover:scale-100"
           >
-            {p.logo ? (
-              <img src={p.logo} alt={p.name} loading="lazy" style={`width: ${p.width}%`} class="max-w-60" />
-            ) : (
-              <span class="font-heading text-2xl font-extrabold text-ink">{p.name}</span>
-            )}
+            <img src={p.logo} alt={p.name} loading="lazy" style={`width: ${p.width * 1.25}%`} />
           </a>
         </li>
       ))
