@@ -8,6 +8,7 @@ export const kinds: Record<Kind, { label: string; level: number }> = {
   kvalita: { label: "Kvalita", level: 80 },
   dlouhy: { label: "Dlouhý běh", level: 60 },
   lehce: { label: "Lehce", level: 35 },
+  sila: { label: "Síla", level: 25 },
   volno: { label: "Volno", level: 3 },
 };
 

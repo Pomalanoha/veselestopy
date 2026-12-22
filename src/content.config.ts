@@ -40,7 +40,7 @@ const denik = defineCollection({
         day: z.enum(["Po", "Út", "St", "Čt", "Pá", "So", "Ne"]),
         name: z.string(),
         detail: z.string().optional(),
-        kind: z.enum(["zavod", "kvalita", "dlouhy", "lehce", "volno"]),
+        kind: z.enum(["zavod", "kvalita", "dlouhy", "lehce", "sila", "volno"]),
       }),
     ),
     // rozbor od AI a Janova vlastní poznámka

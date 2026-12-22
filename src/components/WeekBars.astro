@@ -3,7 +3,13 @@ import { kinds, type Week } from "../utils/denik";
 interface Props {
   days: Week["data"]["days"];
 }
-const { days } = Astro.props;
+// víc tréninků v jednom dni → ukázat ten nejnáročnější
+const byDay = new Map<string, Props["days"][number]>();
+for (const d of Astro.props.days) {
+  const prev = byDay.get(d.day);
+  if (!prev || kinds[d.kind].level > kinds[prev.kind].level) byDay.set(d.day, d);
+}
+const days = [...byDay.values()];
 const hard = (k: string) => k === "kvalita" || k === "zavod";
 ---
 

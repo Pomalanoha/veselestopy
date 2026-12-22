@@ -10,6 +10,15 @@ const steps = [
   ["Přidám svůj pocit", "Čísla neřeknou, jestli mě to bavilo."],
   ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
 ];
+// Zásady, podle kterých je Čip nastavený. Bez přesných prahů a zdravotních údajů.
+const rules = [
+  ["Přednost dávám laboratoři", "Zóny nastavuju hlavně podle laktátové křivky. Testovací běh je až druhý v pořadí, protože ne každý se povede."],
+  ["Zóny měním já", "Po běžném tréninku se nic nepřepočítá. Nové zóny začnou platit, až je sám potvrdím."],
+  ["Těžké dny mají rozestup", "Dvě kvality nejdou hned po sobě a žádná nesousedí s dlouhým během."],
+  ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat."],
+  ["Počasí trénink nezruší", "Když napíšu, že nemůžu ven, Čip navrhne náhradu: pás, kolo nebo posilování."],
+  ["K běhu patří i síla", "Plán počítá i s krátkým posilováním a cviky pro běžce, hlavně na lýtka, kyčle a střed těla."],
+];
 const does = [
   ["Příprava tréninků", "Skládá plán podle cíle a mých vlastních tempových zón."],
   ["Hodnocení", "Projde odběhnutý trénink a řekne, co vyšlo a co příště jinak."],
@@ -69,6 +78,34 @@ const doesNot = [
         Z mých 367 běhů od ledna 2025 do prosince 2026 vznikl osobní profil: prahové tempo, tempové
         zóny a to, co je pro mě běžné. Podle něj se počítají tempa v plánu. Rozhovor vede obecný
         jazykový model Gemini, který k tomu dostane můj profil, plán a poslední tréninky.
+      </p>
+    </section>
+
+    <section class="pt-14">
+      <h2 class="text-2xl sm:text-3xl">Podle čeho se Čip rozhoduje</h2>
+      <p class="mt-4 max-w-2xl text-lg">
+        Nedostávám náhodně vygenerovaný plán. Čip se drží pravidel, která jsem mu nastavil podle
+        vlastních zkušeností, a vybírá jen z úprav, které jsem mu dovolil.
+      </p>
+      <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+        {
+          rules.map(([t, b]) => (
+            <li class="border-t border-line py-5">
+              <h3 class="text-lg">{t}</h3>
+              <p class="mt-1 text-muted">{b}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 rounded-2xl bg-accent-soft p-6">
+        <h3 class="text-lg">Jak to vypadá v praxi</h3>
+        <p class="mt-2 max-w-3xl">
+          V plánu je 4 × 2 km, ale nohy jsou unavené. Čip navrhne 3 × 2 km a zbytek tréninku nechá
+          být. Já změnu schválím, nebo zamítnu.
+        </p>
+      </div>
+      <p class="mt-5 text-muted">
+        Všechno je nastavené na mě, takže to není plán, který by měl převzít někdo jiný.
       </p>
     </section>
 
