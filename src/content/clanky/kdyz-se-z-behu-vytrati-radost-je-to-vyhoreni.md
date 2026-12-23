@@ -7,7 +7,7 @@ categories:
   - zlomit-3-hodiny
 cover: /images/vyhoreni.jpg
 readingMinutes: 10
-featured: true
+featured: false
 sidebar: false
 draft: false
 ---
