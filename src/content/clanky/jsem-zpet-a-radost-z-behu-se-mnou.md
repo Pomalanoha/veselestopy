@@ -1,10 +1,11 @@
 ---
-title: Jsem zpět. A radost z běhu se mnou 🙂
+title: "Jsem zpět. A radost z běhu se mnou \U0001F642"
 description: |
   Na konci srpna jsem psal, že se mi z běhu vytratila radost, a ukončil jsem sezonu. Dnes můžu napsat pokračování. Není to ještě na sto procent, ale běh mě zase začíná bavit. Co mi pomohlo? Upřímný rozhovor s trenérem, běhání podle pocitu, jeden závod bez tlaku a taky děti.
 date: 2026-12-23T00:00:00.000Z
 categories:
   - zlomit-3-hodiny
+cover: /images/IMG_8039.HEIC
 readingMinutes: 7
 featured: true
 sidebar: false
@@ -69,8 +70,8 @@ Samozřejmě, úplně potichu v hlavě nebylo. Někde vzadu se ozývala obhajoba
 
 Pro pořádek sem ta čísla dám, protože krásně ukazují, jak rozdílné ty dva roky byly.
 
-- **2025:** 39:05, desáté místo celkově a druhé v kategorii
-- **2026:** 45:39
+* **2025:** 39:05, desáté místo celkově a druhé v kategorii
+* **2026:** 45:39
 
 Stejný závod, skoro stejný den v roce, a přitom o zhruba šest a půl minuty pomaleji.
 
@@ -141,3 +142,5 @@ A nebojte se na chvíli ubrat. Běh vám neuteče.
 Mně taky neutekl.
 
 **Jsem zpět. Pomaleji, ale s radostí. ❤️🏃‍♂️**
+
+![](/images/PXL_20261128_132211881.jpg)
