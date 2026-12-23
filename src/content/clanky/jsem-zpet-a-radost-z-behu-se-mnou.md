@@ -5,7 +5,7 @@ description: |
 date: 2026-12-23T00:00:00.000Z
 categories:
   - zlomit-3-hodiny
-cover: /images/IMG_8039.jpg
+cover: /images/jsem-zpet-hory.jpg
 readingMinutes: 7
 featured: true
 sidebar: false
@@ -143,4 +143,4 @@ Mně taky neutekl.
 
 **Jsem zpět. Pomaleji, ale s radostí. ❤️🏃‍♂️**
 
-![](/images/PXL_20261128_132211881.jpg)
+![](/images/IMG_8039.jpg)
