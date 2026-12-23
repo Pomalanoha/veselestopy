@@ -9,7 +9,7 @@ cover: /images/IMG_8039.HEIC
 readingMinutes: 7
 featured: true
 sidebar: false
-draft: true
+draft: false
 ---
 
 Když jsem na konci srpna psal článek o tom, že se mi z běhu vytratila radost, končil jsem ho přáním. Chtěl jsem se zase těšit, až si obuju běžecké boty.
