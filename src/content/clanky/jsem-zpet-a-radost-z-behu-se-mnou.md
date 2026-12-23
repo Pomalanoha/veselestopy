@@ -5,7 +5,7 @@ description: |
 date: 2026-12-23T00:00:00.000Z
 categories:
   - zlomit-3-hodiny
-cover: /images/IMG_8039.HEIC
+cover: /images/IMG_8039.jpg
 readingMinutes: 7
 featured: true
 sidebar: false
