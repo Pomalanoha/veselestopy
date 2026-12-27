@@ -1,7 +1,6 @@
 ---
-import Runner from "./Runner.astro";
-
 // Krajina na úvodu: kopce jako v logu, východ slunce a běžec na běžecké dráze.
+// Běžce kreslí a rozpohybuje src/scripts/bezec.js podle horní čáry dráhy (data-vs-lane).
 // Rodič musí mít třídy "relative isolate overflow-hidden" a světlé pozadí.
 const trees = [
   [905, 262, 1],
@@ -14,28 +13,10 @@ const trees = [
 // okraj dráhy; další čáry jsou stejná křivka posunutá níž (blíž k nám jsou širší)
 const edge = "C300 336 520 322 760 292S1080 258 1200 262s170 2 260-8";
 const lanes = [6, 22, 42, 66];
-
-// body na okraji dráhy, po kterých běží běžec (stejná křivka jako `edge`, na obou koncích kousek za obraz)
-const curves = [
-  [0, 360, 300, 336, 520, 322, 760, 292],
-  [760, 292, 1000, 262, 1080, 258, 1200, 262],
-  [1200, 262, 1320, 266, 1370, 264, 1460, 254],
-];
-const track: [number, number][] = [
-  [-70, 365],
-  ...curves.flatMap((c) =>
-    Array.from({ length: 6 }, (_, i): [number, number] => {
-      const t = i / 6;
-      const at = (k: number) =>
-        (1 - t) ** 3 * c[k] + 3 * (1 - t) ** 2 * t * c[k + 2] + 3 * (1 - t) * t ** 2 * c[k + 4] + t ** 3 * c[k + 6];
-      return [at(0), at(1)];
-    }),
-  ),
-  [1510, 249],
-];
 ---
 
 <svg
+  data-hills
   class="absolute inset-x-0 bottom-0 -z-10 h-52 w-full lg:h-[25vw]"
   viewBox="0 0 1440 360"
   preserveAspectRatio="xMaxYMax slice"
@@ -54,7 +35,15 @@ const track: [number, number][] = [
   <!-- běžecká dráha -->
   <path d={`M0 360${edge}V360z`} fill="#2563eb"></path>
   {lanes.map((y, i) => (
-    <path transform={`translate(0 ${y})`} d={`M0 360${edge}`} stroke="#fff" stroke-width={2 + i * 0.5} />
+    <path data-vs-lane={i === 0 ? "" : undefined} transform={`translate(0 ${y})`} d={`M0 360${edge}`} stroke="#fff" stroke-width={2 + i * 0.5} />
   ))}
-  <Runner track={track} />
 </svg>
+
+<script>
+  import { mountRunner } from "../scripts/bezec.js";
+
+  // startX: mezi stromy a sluncem, aby na mobilu korálové tričko nesplývalo se sluncem
+  document.querySelectorAll<SVGSVGElement>("svg[data-hills]").forEach((svg) => {
+    mountRunner(svg, { speed: 0.4, startX: 1060 });
+  });
+</script>
