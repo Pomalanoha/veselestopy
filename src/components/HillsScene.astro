@@ -1,7 +1,8 @@
 ---
 // Krajina na úvodu: kopce jako v logu, východ slunce a běžec na běžecké dráze.
 // Běžce kreslí a rozpohybuje src/scripts/bezec.js podle horní čáry dráhy (data-vs-lane).
-// Rodič musí mít třídy "relative isolate overflow-hidden" a světlé pozadí.
+// Vrstvy pod dráhou přesahují spodní okraj obrázku, aby do stránky přešel bez rovné hrany.
+// Rodič musí mít třídy "relative isolate overflow-x-clip", světlé pozadí a dole okraj (margin) na přesah.
 const trees = [
   [905, 262, 1],
   [935, 257, 1.35],
@@ -13,11 +14,19 @@ const trees = [
 // okraj dráhy; další čáry jsou stejná křivka posunutá níž (blíž k nám jsou širší)
 const edge = "C300 336 520 322 760 292S1080 258 1200 262s170 2 260-8";
 const lanes = [6, 22, 42, 66];
+// horní okraje vrstev pod dráhou, každá světlejší až do bílé stránky
+const layers = [
+  ["M0 376C260 392 520 352 800 346S1240 344 1440 318", "#7ba3f8"],
+  ["M0 392C300 372 560 404 840 372S1220 372 1440 352", "#a9c3fb"],
+  ["M0 410C340 428 620 388 900 408S1280 372 1440 390", "#d3e0fe"],
+  ["M0 440C300 418 640 452 940 432S1300 444 1440 420", "#eff4ff"],
+  ["M0 462C320 474 640 446 940 466S1300 452 1440 462", "#fff"],
+];
 ---
 
 <svg
   data-hills
-  class="absolute inset-x-0 bottom-0 -z-10 h-52 w-full lg:h-[25vw]"
+  class="absolute inset-x-0 bottom-0 -z-10 h-52 w-full overflow-visible lg:h-[25vw]"
   viewBox="0 0 1440 360"
   preserveAspectRatio="xMaxYMax slice"
   fill="none"
@@ -33,10 +42,12 @@ const lanes = [6, 22, 42, 66];
     <path transform={`translate(${x} ${y}) scale(${s})`} d="M-2 16v-18h-11L-3-15h-6L0-32 9-15H3L13-2H2v18z" fill="#1d4ed8" />
   ))}
   <!-- běžecká dráha -->
-  <path d={`M0 360${edge}V360z`} fill="#2563eb"></path>
+  <path d={`M0 360${edge}V400H0z`} fill="#2563eb"></path>
   {lanes.map((y, i) => (
     <path data-vs-lane={i === 0 ? "" : undefined} transform={`translate(0 ${y})`} d={`M0 360${edge}`} stroke="#fff" stroke-width={2 + i * 0.5} />
   ))}
+  <!-- vrstvy krajiny pod dráhou; bílá sahá níž, aby zakryla spodní hranu ostatních -->
+  {layers.map(([top, color]) => <path d={`${top}V${color === "#fff" ? 478 : 472}H0z`} fill={color} />)}
 </svg>
 
 <script>
