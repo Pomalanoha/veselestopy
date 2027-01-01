@@ -8,15 +8,15 @@ import { getWeeks } from "../utils/denik";
 const latest = (await getWeeks()).find((w) => w.data.km > 0);
 const steps = [
   ["Vyběhnu", "Hodinky uloží tempo, tep a jednotlivé úseky."],
-  ["Přijde rozbor", "Aplikace běh porovná s plánem i s tím, co je pro mě běžné."],
-  ["Přidám svůj pocit", "Čísla neřeknou, jestli mě to bavilo."],
+  ["Přijde rozbor", "Aplikace porovná úseky s předpisem a ukáže, které vyšly a které ne."],
+  ["Přidám svůj pocit", "Čísla neřeknou všechno. Zapíšu, jaké byly nohy, jestli něco bolelo a co běh ovlivnilo. Z hlasové poznámky to Čip předvyplní, já to zkontroluju."],
   ["Upraví se plán", "Čip navrhne změnu. Do hodinek jde, až když ji schválím."],
 ];
 // Tři části aplikace, popis podle návodu k trenérovi
 const team = [
   ["TempoMat", "Drží celý plán v kalendáři a tempa počítá podle mých zón. Do hodinek jde po mém potvrzení vždy jen nejbližší dva týdny, aby se dala tempa průběžně upravit. Je to čistý výpočet, žádná AI."],
-  ["Dr. Laktát", "Rozebírá odběhnuté tréninky. Sleduje, jak se mi během běhu mění tep a jak rychle se v pauzách zotavím. Taky jen počítá."],
-  ["Čip", "Odpovídá na otázky, vysvětluje, co čísla znamenají, a navrhuje úpravy plánu. Z celé trojice je jediný, kdo používá AI."],
+  ["Dr. Laktát", "Rozebírá odběhnuté tréninky. Porovnává úseky s plánem, sleduje tep během běhu a zotavení v pauzách. Čísla jen počítá. Když chci podrobnější výklad, napíše ho pod jeho jménem Čip."],
+  ["Čip", "Odpovídá na otázky, vysvětluje, co čísla znamenají, a navrhuje úpravy plánu. Kde v aplikaci pracuje AI, tam je to Čip."],
 ];
 // Zásady, podle kterých je Čip nastavený. Bez přesných prahů a zdravotních údajů.
 const ruleGroups = [
@@ -32,7 +32,7 @@ const ruleGroups = [
     title: "Skladba plánu",
     items: [
       ["Od základu k závodu", "Plán začíná vytrvalostí, pak přibývá objem a potom závodní tempo. V posledních týdnech kilometry ubývají, abych stál na startu odpočatý."],
-      ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat."],
+      ["Kilometry přibývají postupně", "Po třech týdnech nárůstu přijde lehčí týden, aby tělo stihlo trénink vstřebat. Počítá se to, co jsem opravdu odběhal, ne co bylo v plánu. Na velký skok mě aplikace upozorní."],
       ["Těžké dny mají rozestup", "Dvě kvality nejdou hned po sobě a žádná nesousedí s dlouhým během."],
       ["K běhu patří i síla", "Plán počítá i s krátkým posilováním a cviky pro běžce, hlavně na lýtka, kyčle a střed těla."],
     ],
@@ -40,7 +40,7 @@ const ruleGroups = [
   {
     title: "Když den nejde podle plánu",
     items: [
-      ["Ráno se podívá, jak na tom jsem", "Spojí data z hodinek s tím, jak se cítím a jaké mám nohy. Rozhoduje to horší z nich, takže dobrý spánek nepřebije unavené nohy."],
+      ["Ráno se podívá, jak na tom jsem", "Spojí data z hodinek s tím, jak se cítím a jaké mám nohy. Rozhoduje to horší z nich, takže dobrý spánek nepřebije unavené nohy. Dostanu jeden závěr a důvod: běžet podle plánu, ubrat, nebo si dát volno."],
       ["Radši ubrat než přepálit", "Po náročných dnech navrhne méně opakování, lehký běh nebo volno. Kvalitu umí i přesunout na jiný den."],
       ["Počasí trénink nezruší", "Když napíšu, že nemůžu ven, Čip navrhne náhradu: pás, kolo nebo posilování."],
       ["Po pauze se vracím postupně", "Čím delší výpadek, tím pomalejší návrat. Do plných kilometrů neskáču hned první týden."],
@@ -53,7 +53,7 @@ const does = [
   ["Odpovědi na otázky", "Když mám těžké nohy nebo málo času, poradím se s ním."],
 ];
 const doesNot = [
-  ["Poslední slovo", "Změny plánu i zápisy v deníku schvaluju já."],
+  ["Poslední slovo", "Změny plánu i zápisy v deníku schvaluju já. Když aplikace radí ubrat, můžu zůstat u původního tréninku. Při nemoci nebo bolesti mi to ale nenabídne."],
   ["Zdraví", "To řeším s lékařem. Na web zdravotní údaje nedávám."],
   ["Zážitky a názory", "Závody, zkušenosti a názory v článcích jsou moje. AI mi jen pomáhá s psaním."],
 ];
@@ -125,7 +125,7 @@ const doesNot = [
             class="w-full min-w-[640px]"
           />
         </div>
-        <figcaption class="mt-3 text-muted">Úseky tréninku 4 × 2 km tak, jak je vidím v aplikaci.</figcaption>
+        <figcaption class="mt-3 text-muted">Úseky tréninku 4 × 2 km ve starší verzi aplikace. Dnes u nich vidím i předpis, tep a výsledek.</figcaption>
       </figure>
     </section>
 
@@ -148,8 +148,8 @@ const doesNot = [
         <h2 class="text-3xl sm:text-4xl">Z čeho vychází</h2>
         <p class="mt-6 font-heading text-6xl leading-none font-extrabold text-accent sm:text-8xl">367 běhů</p>
         <p class="mt-5 text-lg">
-          Od ledna 2025 do prosince 2026 z nich vznikl osobní profil: prahové tempo, tempové zóny
-          a to, co je pro mě běžné. Podle něj se počítají tempa v plánu.
+          Od ledna 2025 do prosince 2026 z nich vznikl osobní profil: prahové tempo a tempové
+          zóny. Podle něj se počítají tempa v plánu. Co je pro mě ráno běžné, si aplikace přepočítává z posledních 60 dnů.
         </p>
         <p class="mt-4 text-lg">
           Rozhovor vede obecný jazykový model Gemini, který k tomu dostane můj profil, plán
